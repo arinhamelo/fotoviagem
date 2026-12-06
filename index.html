@@ -196,11 +196,11 @@ const OV=[{id:"none",name:"Nenhum"},
 {id:"mesh3",name:"Oceano",blend:"source-over",seed:33,draw(c,w,h){mesh(c,w,h,[[.3,.05,.45,"150,240,210",.5],[0,1,.7,"40,200,190",.9],[.6,1,.7,"50,120,220",.9],[1,.85,.6,"110,90,220",.8]])}},
 {id:"mesh4",name:"Lavanda",blend:"source-over",seed:34,draw(c,w,h){mesh(c,w,h,[[.95,.05,.4,"255,205,190",.5],[0,.9,.7,"190,150,240",.9],[.6,1,.6,"250,160,210",.9],[1,.8,.7,"130,190,255",.85]])}},
 {id:"mesh5",name:"Tropical",blend:"source-over",seed:35,draw(c,w,h){mesh(c,w,h,[[.05,.15,.4,"255,170,90",.45],[0,1,.65,"255,215,70",.9],[.5,1,.6,"255,90,160",.9],[1,.9,.7,"40,210,150",.9]])}}],
-{id:"esq1",name:"Esquadro",blend:"source-over",seed:41,draw(c,w,h){esq(c,w,h,0,0,ESQ)}},
-{id:"esq2",name:"Esquadro espelho",blend:"source-over",seed:42,draw(c,w,h){esq(c,w,h,1,0,ESQ)}},
-{id:"esq3",name:"Esquadro topo",blend:"source-over",seed:43,draw(c,w,h){esq(c,w,h,0,1,ESQ)}},
-{id:"esq4",name:"Esquadro duplo",blend:"source-over",seed:44,draw(c,w,h){esq(c,w,h,0,0,ESQ);esq(c,w,h,1,1,[[0,.6,.45,.4,"225,60,170",.65],[0,.85,.4,.25,"245,110,150",.5],[.4,1,.5,.3,"245,150,70",.65],[1,1,.45,.25,"205,185,70",.55]])}},
-{id:"esq5",name:"Esquadro alto",blend:"source-over",seed:45,draw(c,w,h){esq(c,w,h,0,0,[[0,.5,.5,.75,"225,60,170",.9],[0,.2,.4,.4,"240,100,160",.55],[0,.85,.45,.3,"245,110,150",.8],[.4,1,.55,.28,"245,150,70",.85],[.95,1,.45,.22,"215,180,70",.7]])}}];
+{id:"esq1",name:"Pitaya",blend:"source-over",seed:41,draw(c,w,h){esq(c,w,h,0,0,ESQ)}},
+{id:"esq2",name:"Flamingo",blend:"source-over",seed:42,draw(c,w,h){esq(c,w,h,1,0,ESQ)}},
+{id:"esq3",name:"Tangerina",blend:"source-over",seed:43,draw(c,w,h){esq(c,w,h,0,1,ESQ)}},
+{id:"esq4",name:"Mimosa",blend:"source-over",seed:44,draw(c,w,h){esq(c,w,h,0,0,ESQ);esq(c,w,h,1,1,[[0,.6,.45,.4,"225,60,170",.65],[0,.85,.4,.25,"245,110,150",.5],[.4,1,.5,.3,"245,150,70",.65],[1,1,.45,.25,"205,185,70",.55]])}},
+{id:"esq5",name:"Gelato",blend:"source-over",seed:45,draw(c,w,h){esq(c,w,h,0,0,[[0,.5,.5,.75,"225,60,170",.9],[0,.2,.4,.4,"240,100,160",.55],[0,.85,.45,.3,"245,110,150",.8],[.4,1,.55,.28,"245,150,70",.85],[.95,1,.45,.22,"215,180,70",.7]])}}];
 let ovCanvas=null,ovDef=null,ovK=1,ovId="none",ovToken=0;
 function ovApply(d,w,h){const cv=document.createElement("canvas");cv.width=w;cv.height=h;d.draw(cv.getContext("2d"),w,h,mkRand(d.seed));return cv}
 function ovReset(t){ovId="none";ovCanvas=null;ovDef=null;ovK=1;ovToken++;$("ovRange").value=100;$("ovVal").textContent="100%";$("ovInt").classList.add("hidden");$("ovName").textContent="Nenhum";$("ov").classList.remove("hidden");
