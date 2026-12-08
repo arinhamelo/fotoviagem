@@ -34,3 +34,9 @@ Atenção: `wrangler deploy` aplica os bindings de `wrangler.jsonc`; confira se 
 O admin aceita SVG (até 1 MB cada) além de PNG e GIF. O servidor recusa SVG com script, eventos, ENTITY ou links externos, e
 acrescenta width/height a partir do viewBox quando faltam. No editor o SVG funciona como PNG (a imagem final continua PNG).
 No Illustrator: exportar SVG 1.1 com "Atributos de apresentação", texto em contornos e sem imagens embutidas.
+
+## Editor de vídeo (`/video`)
+
+Página separada, servida pelo Worker em `/video` (constante `VIDEO_HTML`, gerada a partir de `video.html` por `node scripts/sync-html.mjs`). O vídeo fica no navegador: a prévia toca num `<video>` desenhado em canvas, com os mesmos efeitos, overlays e rodapé em degradê do editor de fotos, e os stickers da biblioteca (arrastar, redimensionar, girar, opacidade). Ao salvar, o Mediabunny (versão fixa, carregado sob demanda do jsDelivr) decodifica o vídeo, compõe cada quadro e gera um MP4 H.264 com o áudio original, em até 1080p e 60 s. Stickers GIF ficam parados nesta versão.
+
+As definições de efeitos (`FX`), overlays (`OV`) e rodapé (`FT`) em `video.html` são uma cópia das de `index.html`; ao criar um efeito ou overlay novo, atualize os dois arquivos.
