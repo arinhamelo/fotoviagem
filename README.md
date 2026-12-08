@@ -35,8 +35,15 @@ O admin aceita SVG (até 1 MB cada) além de PNG e GIF. O servidor recusa SVG co
 acrescenta width/height a partir do viewBox quando faltam. No editor o SVG funciona como PNG (a imagem final continua PNG).
 No Illustrator: exportar SVG 1.1 com "Atributos de apresentação", texto em contornos e sem imagens embutidas.
 
-## Editor de vídeo (`/video`)
+## Editor novo (`/`) e editor clássico (`/classico`)
 
-Página separada, servida pelo Worker em `/video` (constante `VIDEO_HTML`, gerada a partir de `video.html` por `node scripts/sync-html.mjs`). O vídeo fica no navegador: a prévia toca num `<video>` desenhado em canvas, com os mesmos efeitos, overlays e rodapé em degradê do editor de fotos, e os stickers da biblioteca (arrastar, redimensionar, girar, opacidade). Ao salvar, o Mediabunny (versão fixa, carregado sob demanda do jsDelivr) decodifica o vídeo, compõe cada quadro e gera um MP4 H.264 com o áudio original, em até 1080p e 60 s. Texto: botão "Adicionar texto" com fonte (6 opções, carregadas do jsDelivr via @fontsource, versão fixa), negrito, itálico, alinhamento, tamanho, cor, contorno, sombra e fundo; texto e stickers são desenhados no canvas, então a prévia e o vídeo final saem iguais. Stickers GIF ficam parados nesta versão.
+A página inicial é o editor novo (`editor.html`, constante `EDITOR_HTML`): o mesmo editor aceita foto ou vídeo e identifica o tipo pelo arquivo escolhido. O editor clássico (`index.html`, constante `APP_HTML`) continua em `/classico`, com o painel administrativo (`/classico#admin`; abrir `/#admin` redireciona para lá) e o suporte a GIFs animados em fotos. Depois de editar qualquer um dos dois, rode `node scripts/sync-html.mjs`.
 
-As definições de efeitos (`FX`), overlays (`OV`) e rodapé (`FT`) em `video.html` são uma cópia das de `index.html`; ao criar um efeito ou overlay novo, atualize os dois arquivos.
+Tudo fica no navegador. A prévia desenha a foto ou o vídeo (num `<video>`) em um canvas, com efeitos, overlays, rodapé em degradê (cores prontas, seletor de cor e conta-gotas), texto e stickers da biblioteca (arrastar, redimensionar, girar, opacidade). Texto e stickers são desenhados no canvas, então prévia e arquivo final saem iguais.
+
+- Foto: salva em PNG na resolução original (até 4096 px no lado maior).
+- Vídeo: o Mediabunny (versão fixa, carregado sob demanda do jsDelivr) decodifica o vídeo, compõe cada quadro e gera um MP4 H.264 com o áudio original, em até 1080p e 60 s.
+- Texto: 6 fontes (carregadas do jsDelivr via @fontsource, versão fixa), negrito, itálico, alinhamento, tamanho, cor, contorno, sombra e fundo.
+- Stickers GIF ficam parados no editor novo; para GIF animado em foto use o clássico.
+
+As definições de efeitos (`FX`), overlays (`OV`) e rodapé (`FT`) em `editor.html` são uma cópia das de `index.html`; ao criar um efeito ou overlay novo, atualize os dois arquivos.
