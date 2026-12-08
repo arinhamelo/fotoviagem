@@ -63,6 +63,8 @@
 <div class="fx hidden collapsed" id="fx"><div class="fx-head"><span>Efeitos do vídeo</span><span class="muted" id="fxName">Original</span></div><div class="fx-strip" id="fxStrip"></div><div class="fx-int hidden" id="fxInt"><span>Intensidade</span><input type="range" id="fxRange" min="0" max="100" value="100" aria-label="Intensidade do efeito"><span id="fxVal">100%</span></div></div>
 <div class="fx hidden collapsed" id="ov"><div class="fx-head"><span>Overlays</span><span class="muted" id="ovName">Nenhum</span></div><div class="fx-strip" id="ovStrip"></div><div class="fx-int hidden" id="ovInt"><span>Intensidade</span><input type="range" id="ovRange" min="0" max="100" value="100" aria-label="Intensidade do overlay"><span id="ovVal">100%</span></div></div>
 <div class="fx hidden collapsed" id="fr"><div class="fx-head"><span>Molduras</span><span class="muted" id="frName">Nenhuma</span></div><div class="fx-strip" id="frStrip"></div></div>
+<div class="fx hidden collapsed" id="bl"><div class="fx-head"><span>Fundo desfocado</span><span class="muted" id="blName">Desligado</span></div><div class="tx-row"><button type="button" class="tx-btn" id="blOn">Desfocar o fundo</button></div><div class="fx-int hidden" id="blInt"><span>Desfoque</span><input type="range" id="blRange" min="10" max="100" value="60" aria-label="Intensidade do desfoque"><span id="blVal">60%</span></div><div class="small" id="blMsg">Mantém a pessoa nítida e desfoca o resto. Na primeira vez baixa um modelo pequeno.</div></div>
+<div class="fx hidden collapsed" id="cp"><div class="fx-head"><span>Legendas automáticas</span><span class="muted" id="cpName">Desligado</span></div><div class="tx-row"><select id="cpLang" aria-label="Idioma do vídeo" style="flex:1"><option value="portuguese">Português</option><option value="english">English</option><option value="spanish">Español</option><option value="auto">Detectar idioma</option></select><select id="cpStyle" aria-label="Estilo da legenda" style="flex:1"><option value="cls">Branca com contorno</option><option value="box">Fundo preto</option><option value="yel">Amarela</option><option value="pop">Destaque colorido</option></select></div><div class="tx-row"><button type="button" class="tx-btn" id="cpGo">Gerar legendas</button><button type="button" class="tx-btn" id="cpDel">Remover legendas</button></div><div class="small" id="cpMsg">A fala vira texto no próprio aparelho, sem enviar nada. Na primeira vez baixa um modelo (~80 MB). Depois você pode editar cada legenda tocando nela.</div></div>
 <div class="fx hidden collapsed" id="ft"><div class="fx-head"><span>Rodapé em degradê</span><span class="muted" id="ftName">Desligado</span></div><div class="ft-sw" id="ftSw"></div><div class="tx-row" style="margin-bottom:8px"><label class="ft-btn"><input type="color" id="ftCol" value="#000000" aria-label="Escolher cor do rodapé"><span>Escolher cor</span></label><button type="button" class="ft-btn" id="ftEye">Conta-gotas</button></div><div class="hidden" id="ftCtl"><div class="fx-int"><span>Altura</span><input type="range" id="ftH" min="10" max="80" value="35" aria-label="Altura do rodapé"><span id="ftHVal">35%</span></div><div class="fx-int"><span>Intensidade</span><input type="range" id="ftK" min="0" max="100" value="100" aria-label="Intensidade do rodapé"><span id="ftKVal">100%</span></div></div></div>
 <div class="acts"><div class="prog hidden" id="prog"><i id="progBar"></i></div><button class="primary hidden" id="save" type="button">Salvar vídeo MP4</button><button class="secondary hidden" id="saveReady" type="button">Vídeo pronto: toque para salvar</button><button class="secondary hidden" id="cancel" type="button">Cancelar</button></div>
 </section>
@@ -137,7 +139,7 @@ const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(",");
 const $=id=>document.getElementById(id),even=n=>Math.max(2,Math.round(n/2)*2),fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")};
 const video=document.createElement("video");video.playsInline=true;video.preload="auto";video.setAttribute("playsinline","");
 const cv=$("cv"),pc=cv.getContext("2d",{willReadFrequently:true}),stage=$("stage"),layer=$("layer");
-const S={fx:FX[0],fxK:1,ov:null,ovK:1,ftOn:false,ftColor:"#000000",ftH:.35,ftK:1,frame:null};
+const S={fx:FX[0],fxK:1,ov:null,ovK:1,ftOn:false,ftColor:"#000000",ftH:.35,ftK:1,frame:null,blur:0};
 let trimA=0,trimB=0,mtype="video",photoImg=null,picking=false,url=null,file=null,vw=0,vh=0,pw=0,ph=0,dur=0,stickers=[],selId=null,nextId=1,drag=null,busy=false,lastBlob=null,cancelFn=null,raf=0,chipsBuilt=false;
 function status(m,t=""){const e=$("status");e.textContent=m;e.className="status "+t}
 // ---- Composição (a mesma na prévia e na exportação) ----
@@ -216,6 +218,7 @@ const frSlide=(c,w,h)=>{const m=Math.min(w,h),a=m*.05;c.save();c.fillStyle="#f4f
 const FRAMES=[{id:"none",name:"Nenhuma"},{id:"pol",name:"Polaroid",draw:frPaper(.055,.055,.2,"#f8f5ee")},{id:"inst",name:"Instax",draw:frPaper(.07,.07,.26,"#fcfbf8")},{id:"film",name:"Filme",draw:frFilm(true)},{id:"cine",name:"Cinema",draw:frFilm(false)},{id:"slide",name:"Slide",draw:frSlide},{id:"bw",name:"Borda branca",draw:frPaper(.035,.035,.035,"#ffffff")},{id:"bk",name:"Borda preta",draw:frPaper(.035,.035,.035,"#111111")}];
 function compose(c,src,w,h,withStickers,T){
   c.globalCompositeOperation="source-over";c.globalAlpha=1;c.drawImage(src,0,0,w,h);
+  if(S.blur>0&&curMask)blurBg(c,src,w,h);
   if(S.fx.id!=="orig"&&S.fxK>0){let part=S.fxK<1;if(part){tmp.width=w;tmp.height=h;tmp.getContext("2d").drawImage(c.canvas,0,0)}
     fxInPlace(c,w,h,S.fx);if(part){c.globalAlpha=1-S.fxK;c.drawImage(tmp,0,0);c.globalAlpha=1}}
   if(S.ov&&S.ovK>0){c.globalCompositeOperation=S.ov.blend;c.globalAlpha=S.ovK;c.drawImage(ovFor(S.ov,w,h),0,0);c.globalCompositeOperation="source-over";c.globalAlpha=1}
@@ -223,7 +226,28 @@ function compose(c,src,w,h,withStickers,T){
   if(S.frame)S.frame.draw(c,w,h);
   if(withStickers)for(const s of stickers)drawItem(c,s,w,h,T)}
 const srcEl=()=>mtype==="photo"?photoImg:video;
-function draw(){if(!vw||(mtype==="video"&&video.readyState<2))return;live=true;try{compose(pc,srcEl(),pw,ph,true,mtype==="video"?video.currentTime:null)}finally{live=false}}
+function draw(){if(S.blur>0)kickMask();drawRaw()}
+// ---- Fundo desfocado ----
+let curMask=null,seg=null,segLoading=null,maskBusy=false,maskKey="",lastMaskKey="";
+const bT=document.createElement("canvas"),bB=document.createElement("canvas"),bP=document.createElement("canvas");
+const SEG_BASE="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/";
+function loadSeg(){if(seg)return Promise.resolve(seg);if(segLoading)return segLoading;
+  segLoading=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=SEG_BASE+"selfie_segmentation.js";sc.crossOrigin="anonymous";sc.onerror=()=>rej(new Error("script"));sc.onload=async()=>{try{const g=new window.SelfieSegmentation({locateFile:f=>SEG_BASE+f});g.setOptions({modelSelection:1,selfieMode:false});g.onResults(r=>{g._last=r.segmentationMask});await g.initialize();seg=g;res(g)}catch(e){rej(e)}};document.head.append(sc)});
+  segLoading.catch(()=>{segLoading=null});return segLoading}
+async function maskOf(src){const g=await loadSeg();await g.send({image:src});const m=g._last;if(!m)return null;const w=m.width||m.videoWidth,h=m.height||m.videoHeight,c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(m,0,0);return c}
+function blurBg(c,src,w,h){const k=S.blur,r=Math.max(2,Math.min(w,h)*.045*k),hasF=typeof c.filter==="string";
+  bB.width=w;bB.height=h;const b=bB.getContext("2d");b.clearRect(0,0,w,h);
+  if(hasF){b.filter="blur("+r.toFixed(1)+"px)";b.drawImage(src,-r,-r,w+2*r,h+2*r);b.filter="none"}
+  else{const f=Math.max(2,r*1.2);bT.width=Math.max(2,Math.round(w/f));bT.height=Math.max(2,Math.round(h/f));const t=bT.getContext("2d");t.imageSmoothingQuality="high";t.drawImage(src,0,0,bT.width,bT.height);b.imageSmoothingEnabled=true;b.imageSmoothingQuality="high";b.drawImage(bT,0,0,w,h)}
+  bP.width=w;bP.height=h;const p=bP.getContext("2d");p.globalCompositeOperation="source-over";p.clearRect(0,0,w,h);p.drawImage(src,0,0,w,h);p.globalCompositeOperation="destination-in";p.drawImage(curMask,0,0,w,h);p.globalCompositeOperation="source-over";
+  c.drawImage(bB,0,0,w,h);c.drawImage(bP,0,0,w,h)}
+function kickMask(){if(S.blur<=0||maskBusy||!vw)return;const key=mtype==="photo"?"p"+(file&&file.name):"v"+Math.round(video.currentTime*10);if(key===lastMaskKey)return;maskBusy=true;const k=key;
+  maskOf(srcEl()).then(m=>{if(m){curMask=m;lastMaskKey=k}$("blMsg").textContent="Pronto. Ajuste o desfoque abaixo."}).catch(()=>{S.blur=0;blUi();$("blMsg").textContent="Não consegui carregar o modelo agora. Verifique a internet e tente de novo."}).finally(()=>{maskBusy=false;if(video.paused)drawRaw();else kickMask()})}
+function drawRaw(){if(!vw||(mtype==="video"&&video.readyState<2))return;live=true;try{compose(pc,srcEl(),pw,ph,true,mtype==="video"?video.currentTime:null)}finally{live=false}}
+function blUi(){$("blName").textContent=S.blur>0?"Ligado":"Desligado";$("blOn").classList.toggle("on",S.blur>0);$("blInt").classList.toggle("hidden",S.blur<=0);$("blRange").value=Math.round((S.blur||.6)*100);$("blVal").textContent=Math.round((S.blur||.6)*100)+"%"}
+$("blOn").onclick=()=>{if(S.blur>0){S.blur=0;blUi();redraw();return}S.blur=+$("blRange").value/100;lastMaskKey="";blUi();$("blMsg").textContent="Carregando o modelo de recorte (só na primeira vez)...";kickMask()};
+$("blRange").oninput=()=>{S.blur=+$("blRange").value/100;blUi();redraw()};
+
 (function tick(){if(mtype==="photo"&&!busy&&stickers.some(x=>x.frames))draw();requestAnimationFrame(tick)})();
 function loop(){draw();ui();if(!video.paused&&!video.ended){if(video.currentTime>=trimB){video.currentTime=trimA}raf=requestAnimationFrame(loop)}else raf=0}
 function ui(){const L=trimB-trimA;$("seek").value=L>0?Math.max(0,Math.min(1000,(video.currentTime-trimA)/L*1000)):0;$("time").textContent=fmt(Math.max(0,video.currentTime-trimA))+" / "+fmt(L);$("play").textContent=video.paused?"▶":"❚❚";moveHead()}
@@ -233,14 +257,14 @@ function layout(){if(!vw)return;const wrap=$("wrap"),maxW=Math.max(1,wrap.parent
 function setMedia(f){if(!f)return;saveMedia(f);if(f.type.startsWith("image/"))setPhoto(f);else if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))setVideo(f);else status("Escolha uma foto ou um vídeo.","error")}
 function setPhoto(f){status("Carregando foto...","loading");video.pause();const u=URL.createObjectURL(f),img=new Image();
   img.onload=()=>{if(url)URL.revokeObjectURL(url);url=u;file=f;mtype="photo";photoImg=img;lastBlob=null;$("saveReady").classList.add("hidden");vw=img.naturalWidth;vh=img.naturalHeight;dur=0;const k=Math.min(1,1280/Math.max(vw,vh));pw=even(vw*k);ph=even(vh*k);cv.width=pw;cv.height=ph;
-    $("empty").style.display="none";stage.style.display="block";layout();["save","fx","ov","fr","ft"].forEach(i=>$(i).classList.remove("hidden"));$("bar").classList.add("hidden");$("save").textContent="Salvar fotografia";$("mediaTitle").textContent="Sua fotografia";$("info").textContent=vw+" × "+vh+" px";
+    $("empty").style.display="none";stage.style.display="block";layout();["save","fx","ov","fr","bl","ft"].forEach(i=>$(i).classList.remove("hidden"));$("cp").classList.add("hidden");$("bar").classList.add("hidden");$("save").textContent="Salvar fotografia";$("mediaTitle").textContent="Sua fotografia";$("info").textContent=vw+" × "+vh+" px";
     draw();chipsBuilt=true;buildChips();renderStickers();status("Foto carregada. Escolha efeitos, overlays, texto e stickers.","success")};
   img.onerror=()=>{URL.revokeObjectURL(u);status("Não consegui abrir esta foto neste navegador. Tente JPG ou PNG.","error")};img.src=u}
 function setVideo(f){if(!f)return;
   mtype="video";$("save").textContent="Salvar vídeo MP4";$("mediaTitle").textContent="Seu vídeo";status("Carregando vídeo...","loading");video.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);file=f;lastBlob=null;chipsBuilt=false;$("saveReady").classList.add("hidden");
   video.onerror=()=>status("Não consegui abrir este vídeo neste navegador. Tente um MP4 (H.264).","error");
   video.onloadedmetadata=()=>{vw=video.videoWidth;vh=video.videoHeight;dur=video.duration||0;trimA=0;trimB=Math.min(dur,LIM);const k=Math.min(1,960/Math.max(vw,vh));pw=even(vw*k);ph=even(vh*k);cv.width=pw;cv.height=ph;
-    $("empty").classList.add("none");$("empty").style.display="none";stage.style.display="block";layout();["bar","save","fx","ov","fr","ft"].forEach(i=>$(i).classList.remove("hidden"));stage.style.display="block";
+    $("empty").classList.add("none");$("empty").style.display="none";stage.style.display="block";layout();["bar","save","fx","ov","fr","bl","cp","ft"].forEach(i=>$(i).classList.remove("hidden"));stage.style.display="block";
     renderStickers();$("info").textContent=vw+" × "+vh+" · "+fmt(dur)+(dur>LIM?" (usaremos os primeiros 1:00)":"");try{video.currentTime=Math.min(.1,dur/2)}catch{}};
   video.onseeked=()=>{draw();ui();if(!chipsBuilt){chipsBuilt=true;buildChips();status("Vídeo carregado. Escolha efeitos, overlays e stickers.","success")}};
   video.src=url;video.load()}
@@ -325,7 +349,7 @@ async function exportVideo(){if(!file||busy)return;video.pause();setBusy(true);$
     let fps=0;try{const st=await vt.computePacketStats(60);if(st.averagePacketRate>31)fps=30}catch{}
     let tOff=null;const out=document.createElement("canvas");out.width=W;out.height=H;const oc=out.getContext("2d",{willReadFrequently:true});
     const output=new mb.Output({format:new mb.Mp4OutputFormat({fastStart:"in-memory"}),target:new mb.BufferTarget()});
-    const vopt={width:W,height:H,fit:"fill",allowTransformationMetadata:false,quality:mb.QUALITY_HIGH,processedWidth:W,processedHeight:H,process:sample=>{if(tOff===null)tOff=sample.timestamp<start-.05?start:0;compose(oc,sample.toCanvasImageSource(),W,H,true,sample.timestamp+tOff);return out}};if(fps)vopt.frameRate=fps;
+    const vopt={width:W,height:H,fit:"fill",allowTransformationMetadata:false,quality:mb.QUALITY_HIGH,processedWidth:W,processedHeight:H,process:async sample=>{if(tOff===null)tOff=sample.timestamp<start-.05?start:0;const im=sample.toCanvasImageSource();if(S.blur>0){try{curMask=await maskOf(im)}catch{}}compose(oc,im,W,H,true,sample.timestamp+tOff);return out}};if(fps)vopt.frameRate=fps;
     const conv=await mb.Conversion.init({input,output,trim:{start,end},video:vopt});
     if(!conv.isValid)throw new Error("Este vídeo não pode ser convertido neste navegador.");
     cancelFn=()=>conv.cancel();conv.onProgress=p=>{const v=Math.round(p*100);$("progBar").style.width=v+"%";status("Gerando vídeo... "+v+"%","loading")};
@@ -336,7 +360,7 @@ async function exportVideo(){if(!file||busy)return;video.pause();setBusy(true);$
   }catch(e){const c=e&&(e.name==="ConversionCanceledError"||/cancel/i.test(e.message||""));status(c?"Exportação cancelada.":(e&&e.message)||"Não foi possível gerar o vídeo.",c?"":"error")}
   finally{cancelFn=null;setBusy(false)}}
 async function exportPhoto(){if(!photoImg||busy)return;busy=true;$("save").disabled=true;$("saveReady").classList.add("hidden");status("Gerando a foto...","loading");await new Promise(r=>setTimeout(r,30));
-  try{await Promise.all(stickers.filter(s=>s.kind==="text").map(t=>loadFont(fdef(t.font),t.bold,t.italic)));const k=Math.min(1,4096/Math.max(vw,vh)),W=Math.round(vw*k),H=Math.round(vh*k),oc=document.createElement("canvas");oc.width=W;oc.height=H;compose(oc.getContext("2d",{willReadFrequently:true}),photoImg,W,H,true);
+  try{await Promise.all(stickers.filter(s=>s.kind==="text").map(t=>loadFont(fdef(t.font),t.bold,t.italic)));const k=Math.min(1,4096/Math.max(vw,vh)),W=Math.round(vw*k),H=Math.round(vh*k),oc=document.createElement("canvas");oc.width=W;oc.height=H;if(S.blur>0){try{curMask=await maskOf(photoImg)}catch{}}compose(oc.getContext("2d",{willReadFrequently:true}),photoImg,W,H,true);
     lastBlob=await new Promise((res,rej)=>oc.toBlob(b=>b?res(b):rej(new Error("Não foi possível gerar a imagem.")),"image/png"));const info=W+" × "+H+" px, "+(lastBlob.size/1048576).toFixed(1)+" MB";
     if(matchMedia("(pointer:coarse)").matches){$("saveReady").textContent="Foto pronta: toque para salvar";$("saveReady").classList.remove("hidden");status("Foto pronta: "+info+". Toque em \"Foto pronta\" para salvar.","success")}
     else{await deliver(lastBlob,false);status("Foto salva em PNG: "+info+".","success")}
@@ -355,7 +379,7 @@ function barEl(cls,a0,a1,text,s){const b=document.createElement("div");b.classNa
 function renderTimeline(){const tl=$("tl"),on=mtype==="video"&&dur>0;tl.classList.toggle("hidden",!on);if(!on)return;
   const ru=$("tlRuler");ru.replaceChildren();const step=dur>120?30:dur>40?10:dur>16?5:dur>8?2:1;for(let t=0;t<=dur+.001;t+=step){const sp=document.createElement("span");sp.style.left=t2p(t)+"%";sp.textContent=fmt(t);ru.append(sp)}
   const rows=$("tlRows");rows.replaceChildren();const vr=document.createElement("div");vr.className="tl-row vid";vr.append(barEl(" vid",trimA,trimB,"Vídeo (corte)",null));rows.append(vr);
-  for(const s of stickers){const r=document.createElement("div");r.className="tl-row";r.append(barEl(s.id===selId?" sel":"",s.t0==null?trimA:s.t0,s.t1==null?trimB:s.t1,s.kind==="text"?((s.text||"").split("\n")[0]||"Texto"):"Sticker",s));rows.append(r)}
+  let capRow=null;for(const s of stickers){let r;if(s.cap){if(!capRow){capRow=document.createElement("div");capRow.className="tl-row";rows.append(capRow)}r=capRow}else{r=document.createElement("div");r.className="tl-row";rows.append(r)}r.append(barEl(s.id===selId?" sel":"",s.t0==null?trimA:s.t0,s.t1==null?trimB:s.t1,s.kind==="text"?((s.text||"").split("\n")[0]||"Texto"):"Sticker",s))}
   moveHead()}
 let tdrag=null;
 function tlBegin(e,mode,s){e.preventDefault();e.stopPropagation();if(s&&selId!==s.id){selId=s.id;renderStickers()}tdrag={mode,s,t:tlTime(e),a0:s?(s.t0==null?trimA:s.t0):trimA,a1:s?(s.t1==null?trimB:s.t1):trimB}}
@@ -396,6 +420,34 @@ onTx("txBg",t=>{t.bg=$("txBg").checked},"change");onTx("txBgC",t=>{t.bgColor=$("
 $("txDel").onclick=()=>{const t=selItem();if(!t)return;stickers=stickers.filter(x=>x!==t);selId=null;renderStickers()};
 $("addText").onclick=addText;
 initCats();
+// ---- Legendas automáticas (Whisper no navegador) ----
+const TX_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1",WH_MODEL="onnx-community/whisper-base_timestamped";let asr=null,capBusy=false;
+const cpSay=m=>{$("cpMsg").textContent=m};
+const CAPSTYLE={cls:{color:"#ffffff",outline:true,outlineColor:"#000000",bg:false,font:"poppins",fx:"none"},box:{color:"#ffffff",outline:false,outlineColor:"#000000",bg:true,bgColor:"#000000",font:"poppins",fx:"none"},yel:{color:"#ffd23f",outline:true,outlineColor:"#000000",bg:false,font:"bebas",fx:"none"},pop:{color:"#ffffff",outline:true,outlineColor:"#e63946",bg:false,font:"poppins",fx:"retro"}};
+async function audioFor(){const ab=await file.arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext,ac=new AC();let buf;try{buf=await ac.decodeAudioData(ab)}catch{ac.close&&ac.close();return null}ac.close&&ac.close();
+  const sr=16e3,oc=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*sr)),sr),sn=oc.createBufferSource();sn.buffer=buf;sn.connect(oc.destination);sn.start();const r=await oc.startRendering();return r.getChannelData(0)}
+function groupWords(words){const out=[];let g=[];const flush=()=>{if(g.length){out.push({text:g.map(w=>w.text).join(" ").replace(/\s+([,.!?;:])/g,"$1"),s:g[0].s,e:g[g.length-1].e});g=[]}};
+  for(const w of words){if(g.length&&(w.s-g[g.length-1].e>.8))flush();g.push(w);const dur=w.e-g[0].s;if(g.length>=5||dur>2.6||/[.!?]$/.test(w.text))flush()}flush();return out}
+async function genCaptions(){if(capBusy||mtype!=="video"||!file)return;capBusy=true;$("cpGo").disabled=true;
+  try{cpSay("Lendo o áudio do vídeo...");const all=await audioFor();if(!all){cpSay("Não consegui ler o áudio deste vídeo neste navegador.");return}
+    const sr=16e3,a=Math.max(0,Math.floor(trimA*sr)),b=Math.min(all.length,Math.floor(trimB*sr)),data=all.slice(a,b);
+    if(data.length<sr*.5){cpSay("O trecho está muito curto.");return}
+    if(!asr){cpSay("Baixando o modelo de voz (só na primeira vez)...");const T=await import(TX_URL);T.env.allowLocalModels=false;
+      asr=await T.pipeline("automatic-speech-recognition",WH_MODEL,{dtype:"q8",device:"wasm",progress_callback:p=>{if(p&&p.status==="progress"&&p.total>5e6)cpSay("Baixando o modelo de voz... "+Math.round(p.progress)+"%")}})}
+    cpSay("Ouvindo e escrevendo... pode levar alguns instantes.");
+    const lang=$("cpLang").value,opt={task:"transcribe",return_timestamps:"word",chunk_length_s:30,stride_length_s:5};if(lang!=="auto")opt.language=lang;
+    const res=await asr(data,opt),words=(res.chunks||[]).filter(c=>c.timestamp&&c.timestamp[0]!=null).map(c=>({text:(c.text||"").trim(),s:c.timestamp[0],e:c.timestamp[1]==null?c.timestamp[0]+.4:c.timestamp[1]})).filter(w=>w.text);
+    if(!words.length){cpSay("Não encontrei fala neste trecho.");return}
+    const lines=groupWords(words),st=CAPSTYLE[$("cpStyle").value]||CAPSTYLE.cls;
+    stickers=stickers.filter(x=>!x.cap);
+    lines.forEach((l,i)=>{const nx=lines[i+1],t0=trimA+l.s;let t1=trimA+Math.max(l.e,l.s+.4);if(nx&&trimA+nx.s-t1<.35)t1=trimA+nx.s;t1=Math.min(t1,trimB);
+      const it=Object.assign({id:nextId++,kind:"text",cap:true,text:l.text,font:"poppins",color:"#ffffff",size:.055,bold:true,italic:false,align:"center",fx:"none",outline:true,outlineColor:"#000000",shadow:false,bg:false,bgColor:"#000000",x:.5,y:.82,rot:0,op:1,t0,t1,anIn:"none",anOut:"none",ad:.4},st);stickers.push(it)});
+    await Promise.all(stickers.filter(x=>x.cap).map(t=>loadFont(fdef(t.font),t.bold,t.italic)));
+    selId=null;renderStickers();renderTimeline();redraw();$("cpName").textContent=lines.length+" legendas";cpSay("Pronto! "+lines.length+" legendas. Toque numa legenda no vídeo ou na linha do tempo para editar o texto, o estilo ou o tempo.")}
+  catch(e){cpSay("Não consegui gerar as legendas agora. Verifique a internet e tente de novo.")}
+  finally{capBusy=false;$("cpGo").disabled=false}}
+$("cpGo").onclick=genCaptions;
+$("cpDel").onclick=()=>{stickers=stickers.filter(x=>!x.cap);selId=null;$("cpName").textContent="Desligado";renderStickers();renderTimeline();redraw();cpSay("Legendas removidas.")};
 // ---- Autosave (IndexedDB, só no seu aparelho) ----
 const IDBN="stickers-autosave";
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -404,10 +456,10 @@ async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{cons
 async function idbClear(){const d=await idb();return new Promise(res=>{const t=d.transaction("p","readwrite");t.objectStore("p").clear();t.oncomplete=()=>res();t.onerror=()=>res()})}
 let saveT=0,mediaSaved=false,restoring=false;
 async function saveMedia(f){mediaSaved=false;try{await idbPut("media",{blob:f,name:f.name||"midia",type:f.type});mediaSaved=true}catch{mediaSaved=false}scheduleSave()}
-function snapshot(){return{v:1,mtype,name:file&&file.name,noMedia:!mediaSaved,fx:S.fx.id,fxK:S.fxK,ov:S.ov?S.ov.id:null,ovK:S.ovK,ftOn:S.ftOn,ftColor:S.ftColor,ftH:S.ftH,ftK:S.ftK,frame:S.frame?S.frame.id:null,trimA,trimB,items:JSON.parse(JSON.stringify(stickers,(k,v)=>k==="el"||k==="img"||k==="frames"?undefined:v))}}
+function snapshot(){return{v:1,mtype,name:file&&file.name,noMedia:!mediaSaved,fx:S.fx.id,fxK:S.fxK,ov:S.ov?S.ov.id:null,ovK:S.ovK,ftOn:S.ftOn,ftColor:S.ftColor,ftH:S.ftH,ftK:S.ftK,frame:S.frame?S.frame.id:null,blur:S.blur,trimA,trimB,items:JSON.parse(JSON.stringify(stickers,(k,v)=>k==="el"||k==="img"||k==="frames"?undefined:v))}}
 function scheduleSave(){if(restoring||!file)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{idbPut("state",snapshot()).catch(()=>{})}catch{}},700)}
 async function applyState(st){
-  const fx=FX.find(x=>x.id===st.fx);if(fx)S.fx=fx;S.fxK=st.fxK??1;S.ov=OV.find(x=>x.id===st.ov&&x.draw)||null;S.ovK=st.ovK??1;S.ftOn=!!st.ftOn;S.ftColor=st.ftColor||"#000000";S.ftH=st.ftH??.35;S.ftK=st.ftK??1;S.frame=FRAMES.find(x=>x.id===st.frame&&x.draw)||null;
+  const fx=FX.find(x=>x.id===st.fx);if(fx)S.fx=fx;S.fxK=st.fxK??1;S.ov=OV.find(x=>x.id===st.ov&&x.draw)||null;S.ovK=st.ovK??1;S.ftOn=!!st.ftOn;S.ftColor=st.ftColor||"#000000";S.ftH=st.ftH??.35;S.ftK=st.ftK??1;S.frame=FRAMES.find(x=>x.id===st.frame&&x.draw)||null;S.blur=st.blur||0;blUi();if(S.blur>0){lastMaskKey="";kickMask()}
   if(mtype==="video"&&st.mtype==="video"&&dur){trimA=Math.max(0,Math.min(st.trimA||0,dur-.5));trimB=Math.min(dur,Math.max(st.trimB||dur,trimA+.5))}
   $("ftH").value=Math.round(S.ftH*100);$("ftHVal").textContent=Math.round(S.ftH*100)+"%";$("ftK").value=Math.round(S.ftK*100);$("ftKVal").textContent=Math.round(S.ftK*100)+"%";ftUi();
   $("fxRange").value=Math.round(S.fxK*100);$("fxVal").textContent=Math.round(S.fxK*100)+"%";$("ovRange").value=Math.round(S.ovK*100);$("ovVal").textContent=Math.round(S.ovK*100)+"%";
