@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b0f">
 <title>Stickers by Arinha Melo</title>
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#343044;background:#fff;--line:#e8e5ef;--muted:#777386;--accent:#9b82d8;--accent-dark:#8064c4;--tiffany:#65cfc4;--tiffany-dark:#35b7aa}
@@ -47,29 +47,64 @@
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:20px;border-top:1px solid var(--line)}
 .tx{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px}.tx textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:13px;resize:vertical;min-height:54px}.tx select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}.tx-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tx-btn{min-width:38px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px;font-weight:700;color:#4e4b43}.tx-btn.on{border-color:var(--accent);background:#f3f0fb;color:var(--accent-dark)}.tx label.tg{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:#4e4b43}.tx input[type=color]{width:34px;height:30px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff}.tx .ft-dot{width:26px;height:26px}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.intro{margin-top:20px}}@media(max-width:420px){.layout{padding:0 12px}.preview,.panel{padding:13px}}
+
+/* ===== App (estilo editor de vídeo para celular) ===== */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#050507}
+.app{--line:#2a2a34;--muted:#8b8b9a;--accent:#a78bfa;--accent-dark:#c4b5fd;position:fixed;inset:0;max-width:600px;margin:0 auto;display:flex;flex-direction:column;background:#0b0b0f;color:#ececf1;touch-action:manipulation}
+.app *{-webkit-tap-highlight-color:transparent}
+.atop{position:relative;flex:0 0 auto;height:54px;display:flex;align-items:center;gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top)}
+.ghost{border:0;background:#1b1b23;color:#d6d6e0;border-radius:18px;padding:8px 12px;font-size:12px;font-weight:650}
+.atitle{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.atitle .muted{display:none}
+.app .acts{display:flex;gap:6px;margin:0;align-items:center}.app .acts .primary,.app .acts .secondary{width:auto;padding:9px 16px;border-radius:20px;font-size:13px;white-space:nowrap}
+.app .acts .primary{background:linear-gradient(135deg,#a78bfa,#5eead4);color:#0b0b0f}.app .acts .secondary{background:#1b1b23;border:0;color:#ececf1}
+.app .prog{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0;background:#1b1b23}.app .prog i{background:linear-gradient(90deg,#a78bfa,#5eead4)}
+.app .stage-wrap{flex:1 1 0;min-height:0;width:auto;margin:0 8px;border-radius:14px;background:#000;position:relative}
+.app .empty{color:#ececf1}.app .empty .symbol{color:#5b5b6b}.app .empty h2{font:600 20px Inter,sans-serif;color:#fff}.app .empty p{color:#9a9aaa}.app .empty .primary{background:linear-gradient(135deg,#a78bfa,#5eead4);color:#0b0b0f;border-radius:24px;margin-top:6px}
+.elinks{display:flex;gap:16px;justify-content:center;margin-top:16px}.elinks a{font-size:11px;color:#8b8b9a;text-decoration:none}
+.actl{flex:0 0 auto;padding-top:6px}
+.app .bar{margin:0;padding:2px 14px 4px;gap:10px}.app .bar button{width:42px;height:42px;background:#fff;color:#0b0b0f;border:0;font-size:14px}.app .bar input{accent-color:#a78bfa;height:30px}.app .bar span{color:#9a9aaa}
+.app .tl{margin:2px 10px 6px;background:#111117;border:1px solid #23232c;padding:6px 8px 8px;max-height:156px;overflow-y:auto}
+.app .tl-ruler{color:#7c7c8b;height:16px}.app .tl-row{background:#1a1a22;height:30px;margin-top:4px}.app .tl-row.vid{height:34px}
+.app .tl-bar{background:#6d4fd3;color:#fff;border-radius:8px}.app .tl-bar.sel{border-color:#fff;background:#8a6df0}.app .tl-bar.vid{background:#1faa9a;color:#fff}
+.app .tl-h{width:22px;background:rgba(255,255,255,.28)}.app .tl-head{background:#fff;width:2px}
+.asheet{display:none;flex:0 0 auto;max-height:38vh;max-height:38dvh;overflow-y:auto;background:#14141a;border-top:1px solid #23232c;border-radius:18px 18px 0 0;padding:6px 14px 14px;-webkit-overflow-scrolling:touch}
+.asheet.open{display:block}
+.sh-head{position:sticky;top:-6px;z-index:5;display:flex;justify-content:space-between;align-items:center;background:#14141a;padding:8px 0 8px;font-size:13px;font-weight:750}.sh-head button{border:0;background:#22222b;color:#ddd;width:30px;height:30px;border-radius:50%;font-size:13px}
+.asheet .fx{display:none;margin:0}.asheet .fx.act{display:block}.asheet .fx>.fx-head{display:none}.asheet .fx>*+*{margin-top:10px}
+.asheet .fx-chip{background:#1d1d25;color:#d6d6e0;box-shadow:0 0 0 1px #2c2c36;width:78px}.asheet .fx-chip.active{border-color:#a78bfa;color:#fff;box-shadow:none}
+.asheet .fx-int{color:#c0c0cc}.asheet .fx-int input{accent-color:#a78bfa}
+.asheet .secondary,.asheet .cat,.asheet .item,.asheet .lib,.asheet .ft-btn{background:#1d1d25;border:1px solid #2c2c36;color:#ddd}
+.asheet .item img{background:#17171d}.asheet .cat:hover{background:#262633;border-color:#a78bfa}
+.asheet .back{color:#5eead4}.asheet .small,.asheet .muted{color:#8b8b9a}
+.asheet .tx{border-color:#2c2c36;background:#17171d}.asheet .tx textarea,.asheet .tx select,.asheet select,.asheet .gp input{background:#1d1d25;color:#eee;border:1px solid #2c2c36}
+.asheet .tx-btn{background:#1d1d25;border:1px solid #2c2c36;color:#ddd}.asheet .tx-btn.on{background:#3a2f66;border-color:#a78bfa;color:#fff}
+.asheet .ft-dot{border-color:#14141a;box-shadow:0 0 0 1px #3a3a46}.asheet .ft-dot.active{box-shadow:0 0 0 2px #a78bfa}.asheet .ft-btn.on{background:#3a2f66;border-color:#a78bfa;color:#fff}
+.asheet .tg{color:#c8c8d4}.asheet .gp-pow{color:#8b8b9a}
+.dock{flex:0 0 auto;display:flex;gap:2px;overflow-x:auto;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:#0b0b0f;border-top:1px solid #1d1d25;scrollbar-width:none}.dock::-webkit-scrollbar{display:none}
+.dk{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#a2a2b2;font-size:10px;font-weight:650;padding:7px 0 6px;border-radius:12px}
+.dk svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dk.on{color:#fff;background:#23232d}.dk.on svg{stroke:#c4b5fd}
+body[data-m=photo] .dk[data-tool=cp]{display:none}
+.toast{position:absolute;left:12px;right:12px;top:58px;z-index:30;margin:0;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .2s;box-shadow:0 8px 30px #0008;background:#26263a;color:#ececf1}
+.toast.show{opacity:1;transform:none}.toast.error{background:#4a1f1f;color:#ffd6d0}.toast.success{background:#173a36;color:#bff5ec}.toast.loading{background:#26263a;color:#ececf1}
+.app .st.sel{border-color:#fff;outline:1px dashed #000}
+@media(min-width:700px){.app{border-left:1px solid #1d1d25;border-right:1px solid #1d1d25}}
 </style></head>
 <body>
-<header class="top"><div class="brand">Stickers <small>BY ARINHA MELO</small></div><a class="toplink" style="left:auto;right:14px" href="/classico#admin">Admin</a></header>
-<section class="intro"><div class="eyebrow">Um toque de criatividade</div><h1>Transforme fotos e vídeos em histórias.</h1><p>Escolha uma foto ou um vídeo e adicione efeitos, overlays, texto e stickers.</p></section>
-<main class="layout">
-<section class="card preview">
-<div class="cardhead"><span id="mediaTitle">Sua foto ou vídeo</span><span class="muted" id="info">Prévia</span></div>
-<div class="stage-wrap" id="wrap">
-<div class="empty" id="empty"><div class="symbol">▶</div><h2>Comece por uma foto ou vídeo</h2><p>Escolha da galeria do celular ou do computador. O arquivo fica no seu dispositivo; nada é enviado. Vídeos: até 60 segundos.</p><button class="primary" id="pick" type="button">Escolher foto ou vídeo</button></div>
+<div class="app" id="app">
+<header class="atop"><button class="ghost" id="change" type="button">Trocar</button><button class="ghost" id="reset" type="button">Zerar</button><div class="atitle"><span id="mediaTitle">Sua foto ou vídeo</span><span class="muted" id="info"></span></div>
+<div class="acts"><div class="prog hidden" id="prog"><i id="progBar"></i></div><button class="primary hidden" id="save" type="button">Exportar</button><button class="secondary hidden" id="saveReady" type="button">⬇ Toque para salvar</button><button class="secondary hidden" id="cancel" type="button">Cancelar</button></div>
+</header>
+<div class="stage-wrap apv" id="wrap">
+<div class="empty" id="empty"><div class="symbol">▶</div><h2>Comece por uma foto ou vídeo</h2><p>Escolha da galeria do celular ou do computador. O arquivo fica no seu dispositivo; nada é enviado. Vídeos: até 60 segundos.</p><button class="primary" id="pick" type="button">Escolher foto ou vídeo</button><div class="elinks"><a href="/classico">Editor clássico</a><a href="/classico#admin">Admin</a></div></div>
 <div class="stage" id="stage"><canvas id="cv"></canvas><div class="layer" id="layer"></div></div>
 </div>
+<div class="actl">
 <div class="bar hidden" id="bar"><button id="play" type="button" aria-label="Tocar ou pausar">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo"><span id="time">0:00 / 0:00</span></div>
 <div class="tl hidden" id="tl"><div class="tl-ruler" id="tlRuler"></div><div class="tl-wrap"><div id="tlRows"></div><div class="tl-head" id="tlHead"></div></div></div>
-<div class="fx hidden collapsed" id="fx"><div class="fx-head"><span>Efeitos do vídeo</span><span class="muted" id="fxName">Original</span></div><div class="fx-strip" id="fxStrip"></div><div class="fx-int hidden" id="fxInt"><span>Intensidade</span><input type="range" id="fxRange" min="0" max="100" value="100" aria-label="Intensidade do efeito"><span id="fxVal">100%</span></div></div>
-<div class="fx hidden collapsed" id="ov"><div class="fx-head"><span>Overlays</span><span class="muted" id="ovName">Nenhum</span></div><div class="fx-strip" id="ovStrip"></div><div class="fx-int hidden" id="ovInt"><span>Intensidade</span><input type="range" id="ovRange" min="0" max="100" value="100" aria-label="Intensidade do overlay"><span id="ovVal">100%</span></div></div>
-<div class="fx hidden collapsed" id="fr"><div class="fx-head"><span>Molduras</span><span class="muted" id="frName">Nenhuma</span></div><div class="fx-strip" id="frStrip"></div></div>
-<div class="fx hidden collapsed" id="bl"><div class="fx-head"><span>Fundo desfocado</span><span class="muted" id="blName">Desligado</span></div><div class="tx-row"><button type="button" class="tx-btn" id="blOn">Desfocar o fundo</button></div><div class="fx-int hidden" id="blInt"><span>Desfoque</span><input type="range" id="blRange" min="10" max="100" value="60" aria-label="Intensidade do desfoque"><span id="blVal">60%</span></div><div class="small" id="blMsg">Mantém a pessoa nítida e desfoca o resto. Na primeira vez baixa um modelo pequeno.</div></div>
-<div class="fx hidden collapsed" id="cp"><div class="fx-head"><span>Legendas automáticas</span><span class="muted" id="cpName">Desligado</span></div><div class="tx-row"><select id="cpLang" aria-label="Idioma do vídeo" style="flex:1"><option value="portuguese">Português</option><option value="english">English</option><option value="spanish">Español</option><option value="auto">Detectar idioma</option></select><select id="cpStyle" aria-label="Estilo da legenda" style="flex:1"><option value="cls">Branca com contorno</option><option value="box">Fundo preto</option><option value="yel">Amarela</option><option value="pop">Destaque colorido</option></select></div><div class="tx-row"><button type="button" class="tx-btn" id="cpGo">Gerar legendas</button><button type="button" class="tx-btn" id="cpDel">Remover legendas</button></div><div class="small" id="cpMsg">A fala vira texto no próprio aparelho, sem enviar nada. Na primeira vez baixa um modelo (~80 MB). Depois você pode editar cada legenda tocando nela.</div></div>
-<div class="fx hidden collapsed" id="ft"><div class="fx-head"><span>Rodapé em degradê</span><span class="muted" id="ftName">Desligado</span></div><div class="ft-sw" id="ftSw"></div><div class="tx-row" style="margin-bottom:8px"><label class="ft-btn"><input type="color" id="ftCol" value="#000000" aria-label="Escolher cor do rodapé"><span>Escolher cor</span></label><button type="button" class="ft-btn" id="ftEye">Conta-gotas</button></div><div class="hidden" id="ftCtl"><div class="fx-int"><span>Altura</span><input type="range" id="ftH" min="10" max="80" value="35" aria-label="Altura do rodapé"><span id="ftHVal">35%</span></div><div class="fx-int"><span>Intensidade</span><input type="range" id="ftK" min="0" max="100" value="100" aria-label="Intensidade do rodapé"><span id="ftKVal">100%</span></div></div></div>
-<div class="acts"><div class="prog hidden" id="prog"><i id="progBar"></i></div><button class="primary hidden" id="save" type="button">Salvar vídeo MP4</button><button class="secondary hidden" id="saveReady" type="button">Vídeo pronto: toque para salvar</button><button class="secondary hidden" id="cancel" type="button">Cancelar</button></div>
-</section>
-<aside class="card panel">
-<div class="fx collapsed" id="txSec"><div class="fx-head"><span>Texto</span><span class="muted" id="txHint">Toque para abrir</span></div><button class="secondary" id="addText" type="button">+ Adicionar texto</button>
+</div>
+<section class="asheet" id="sheet"><div class="sh-head"><span id="shTitle"></span><button type="button" id="shClose" aria-label="Fechar painel">✕</button></div>
+<div class="fx collapsed" data-tool="tx" id="txSec"><div class="fx-head"><span>Texto</span><span class="muted" id="txHint">Toque para abrir</span></div><button class="secondary" id="addText" type="button">+ Adicionar texto</button>
 <div class="tx hidden" id="tx"><textarea id="txText" maxlength="200" aria-label="Texto" placeholder="Digite o texto"></textarea><select id="txFont" aria-label="Fonte"></select>
 <div class="tx-row"><button type="button" class="tx-btn" id="txB" aria-label="Negrito"><b>B</b></button><button type="button" class="tx-btn" id="txI" aria-label="Itálico"><i>I</i></button><button type="button" class="tx-btn" data-al="left">Esq.</button><button type="button" class="tx-btn" data-al="center">Centro</button><button type="button" class="tx-btn" data-al="right">Dir.</button></div>
 <div class="fx-int" style="margin:0"><span>Tamanho</span><input type="range" id="txSize" min="3" max="25" value="7" aria-label="Tamanho do texto"><span id="txSizeVal">7%</span></div>
@@ -77,22 +112,28 @@
 <div class="tx-fxl">Efeito do texto</div><div class="tx-row tx-fx" id="txFx"></div>
 <div class="tx-row"><label class="tg"><input type="checkbox" id="txOut"> Contorno</label><input type="color" id="txOutC" value="#000000" aria-label="Cor do contorno"><label class="tg"><input type="checkbox" id="txSh"> Sombra</label></div>
 <div class="tx-row"><label class="tg"><input type="checkbox" id="txBg"> Fundo</label><input type="color" id="txBgC" value="#000000" aria-label="Cor do fundo"></div>
+<button class="secondary" id="txTime" type="button">Tempo e animação ›</button>
 <button class="secondary" id="txDel" type="button">Remover texto</button></div></div>
-<div class="fx collapsed" id="stSec"><div class="fx-head"><span>Stickers</span><span class="muted" id="stHint">Toque para abrir</span></div><p class="small">Escolha uma categoria e toque no sticker para colocá-lo no vídeo. Arraste para mover, use as alças para redimensionar e girar.</p>
+<div class="fx collapsed" data-tool="st" id="stSec"><div class="fx-head"><span>Stickers</span><span class="muted" id="stHint">Toque para abrir</span></div><p class="small">Escolha uma categoria e toque no sticker para colocá-lo no vídeo. Arraste para mover, use as alças para redimensionar e girar.</p>
 <div class="gp"><div class="tx-row"><input id="gpQ" type="search" placeholder="Buscar stickers no GIPHY" aria-label="Buscar stickers no GIPHY"><button type="button" class="tx-btn" id="gpGo">Buscar</button></div><div class="grid hidden" id="gpGrid"></div><div class="small hidden" id="gpMsg"></div><div class="gp-pow hidden" id="gpPow">POWERED BY GIPHY</div></div>
 <div id="catBox"><div class="cats" id="cats"></div></div>
-<div class="lib hidden" id="lib"><button class="back" id="backCats" type="button">← Todas as categorias</button><h3 id="catName" style="font-size:13px;margin:8px 0 0"></h3><div class="grid" id="items"></div><p class="small hidden" id="noItems" style="margin-top:8px">Nenhum sticker nesta categoria.</p></div>
-<div class="fx-int hidden" id="opBox" style="margin:0"><span>Opacidade</span><input type="range" id="opRange" min="10" max="100" value="100" aria-label="Opacidade do sticker"><span id="opVal">100%</span></div></div>
+<div class="lib hidden" id="lib"><button class="back" id="backCats" type="button">← Todas as categorias</button><h3 id="catName" style="font-size:13px;margin:8px 0 0"></h3><div class="grid" id="items"></div><p class="small hidden" id="noItems" style="margin-top:8px">Nenhum sticker nesta categoria.</p></div></div>
+<div class="fx hidden collapsed" data-tool="fx" id="fx"><div class="fx-head"><span>Efeitos do vídeo</span><span class="muted" id="fxName">Original</span></div><div class="fx-strip" id="fxStrip"></div><div class="fx-int hidden" id="fxInt"><span>Intensidade</span><input type="range" id="fxRange" min="0" max="100" value="100" aria-label="Intensidade do efeito"><span id="fxVal">100%</span></div></div>
+<div class="fx hidden collapsed" data-tool="ov" id="ov"><div class="fx-head"><span>Overlays</span><span class="muted" id="ovName">Nenhum</span></div><div class="fx-strip" id="ovStrip"></div><div class="fx-int hidden" id="ovInt"><span>Intensidade</span><input type="range" id="ovRange" min="0" max="100" value="100" aria-label="Intensidade do overlay"><span id="ovVal">100%</span></div></div>
+<div class="fx hidden collapsed" data-tool="fr" id="fr"><div class="fx-head"><span>Molduras</span><span class="muted" id="frName">Nenhuma</span></div><div class="fx-strip" id="frStrip"></div></div>
+<div class="fx hidden collapsed" data-tool="bl" id="bl"><div class="fx-head"><span>Fundo desfocado</span><span class="muted" id="blName">Desligado</span></div><div class="tx-row"><button type="button" class="tx-btn" id="blOn">Desfocar o fundo</button></div><div class="fx-int hidden" id="blInt"><span>Desfoque</span><input type="range" id="blRange" min="10" max="100" value="60" aria-label="Intensidade do desfoque"><span id="blVal">60%</span></div><div class="small" id="blMsg">Mantém a pessoa nítida e desfoca o resto. Na primeira vez baixa um modelo pequeno.</div></div>
+<div class="fx hidden collapsed" data-tool="cp" id="cp"><div class="fx-head"><span>Legendas automáticas</span><span class="muted" id="cpName">Desligado</span></div><div class="tx-row"><select id="cpLang" aria-label="Idioma do vídeo" style="flex:1"><option value="portuguese">Português</option><option value="english">English</option><option value="spanish">Español</option><option value="auto">Detectar idioma</option></select><select id="cpStyle" aria-label="Estilo da legenda" style="flex:1"><option value="cls">Branca com contorno</option><option value="box">Fundo preto</option><option value="yel">Amarela</option><option value="pop">Destaque colorido</option></select></div><div class="tx-row"><button type="button" class="tx-btn" id="cpGo">Gerar legendas</button><button type="button" class="tx-btn" id="cpDel">Remover legendas</button></div><div class="small" id="cpMsg">A fala vira texto no próprio aparelho, sem enviar nada. Na primeira vez baixa um modelo (~80 MB). Depois você pode editar cada legenda tocando nela.</div></div>
+<div class="fx hidden collapsed" data-tool="ft" id="ft"><div class="fx-head"><span>Rodapé em degradê</span><span class="muted" id="ftName">Desligado</span></div><div class="ft-sw" id="ftSw"></div><div class="tx-row" style="margin-bottom:8px"><label class="ft-btn"><input type="color" id="ftCol" value="#000000" aria-label="Escolher cor do rodapé"><span>Escolher cor</span></label><button type="button" class="ft-btn" id="ftEye">Conta-gotas</button></div><div class="hidden" id="ftCtl"><div class="fx-int"><span>Altura</span><input type="range" id="ftH" min="10" max="80" value="35" aria-label="Altura do rodapé"><span id="ftHVal">35%</span></div><div class="fx-int"><span>Intensidade</span><input type="range" id="ftK" min="0" max="100" value="100" aria-label="Intensidade do rodapé"><span id="ftKVal">100%</span></div></div></div>
+<div class="fx collapsed" data-tool="adj" id="adj"><div class="fx-head"><span>Ajustar</span></div>
+<div class="fx-int hidden" id="opBox" style="margin:0"><span>Opacidade</span><input type="range" id="opRange" min="10" max="100" value="100" aria-label="Opacidade do sticker"><span id="opVal">100%</span></div>
 <div class="tx hidden" id="anBox"><div class="tx-row"><button type="button" class="tx-btn" id="tmIn">▶ Começar aqui</button><button type="button" class="tx-btn" id="tmOut">■ Terminar aqui</button><button type="button" class="tx-btn" id="tmAll">Sempre</button></div>
 <div class="tx-row"><select id="anIn" aria-label="Animação de entrada" style="flex:1"><option value="none">Entrada: nenhuma</option><option value="fade">Entrada: aparecer</option><option value="pop">Entrada: pop</option><option value="up">Entrada: subir</option><option value="left">Entrada: deslizar</option><option value="zoom">Entrada: zoom</option></select><select id="anOut" aria-label="Animação de saída" style="flex:1"><option value="none">Saída: nenhuma</option><option value="fade">Saída: sumir</option><option value="pop">Saída: pop</option><option value="down">Saída: descer</option></select></div>
 <div class="fx-int" style="margin:0"><span>Duração</span><input type="range" id="anDur" min="2" max="15" value="4" aria-label="Duração da animação"><span id="anDurVal">0,4 s</span></div></div>
-<div id="status" class="status">Escolha uma foto ou um vídeo para começar.</div>
-<p class="small">Fotos saem em PNG na resolução original (até 4096 px). Vídeos saem em MP4 com o áudio original, em até 1080p e 60 s. Stickers GIF animam no vídeo; em foto o PNG sai com o primeiro quadro.</p>
-<button class="secondary" id="change" type="button">Trocar foto ou vídeo</button>
-<button class="secondary" id="reset" type="button">Começar do zero</button>
-</aside>
-</main>
-<footer class="footer">Stickers by Arinha Melo · Suas fotos e vídeos continuam seus. O arquivo original não é enviado ao servidor.</footer>
+<button class="secondary" id="delSel" type="button">Remover este item</button></div>
+</section>
+<nav class="dock hidden" id="dock" aria-label="Ferramentas"><button type="button" class="dk" data-tool="tx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span>Texto</span></button><button type="button" class="dk" data-tool="st"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.6 2.2 2.4 3.5 2.4s2.5-.8 3.5-2.4M9 9.5h.01M15 9.5h.01"/></svg><span>Stickers</span></button><button type="button" class="dk" data-tool="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg><span>Efeitos</span></button><button type="button" class="dk" data-tool="ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><span>Overlays</span></button><button type="button" class="dk" data-tool="fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><rect x="7.5" y="8.5" width="9" height="7" rx="1"/></svg><span>Molduras</span></button><button type="button" class="dk" data-tool="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h4M13 11h4M7 15h7"/></svg><span>Legendas</span></button><button type="button" class="dk" data-tool="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-4 3.5-6 7-6s6.2 2 7 6"/></svg><span>Fundo</span></button><button type="button" class="dk" data-tool="ft"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M4 16h16" opacity=".55"/></svg><span>Rodapé</span></button><button type="button" class="dk hidden" data-tool="adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h9M18 8h1M5 16h1M10 16h9"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg><span>Ajustar</span></button></nav>
+<div id="status" class="status toast" role="status"></div>
+</div>
 <input id="file" type="file" accept="image/*,video/*" hidden>
 <script>
 (()=>{
@@ -141,7 +182,7 @@ const video=document.createElement("video");video.playsInline=true;video.preload
 const cv=$("cv"),pc=cv.getContext("2d",{willReadFrequently:true}),stage=$("stage"),layer=$("layer");
 const S={fx:FX[0],fxK:1,ov:null,ovK:1,ftOn:false,ftColor:"#000000",ftH:.35,ftK:1,frame:null,blur:0};
 let trimA=0,trimB=0,mtype="video",photoImg=null,picking=false,url=null,file=null,vw=0,vh=0,pw=0,ph=0,dur=0,stickers=[],selId=null,nextId=1,drag=null,busy=false,lastBlob=null,cancelFn=null,raf=0,chipsBuilt=false;
-function status(m,t=""){const e=$("status");e.textContent=m;e.className="status "+t}
+let stT=0;function status(m,t=""){const e=$("status");e.textContent=m;e.className="status toast "+t+" show";clearTimeout(stT);if(t!=="loading")stT=setTimeout(()=>e.classList.remove("show"),4200)}
 // ---- Composição (a mesma na prévia e na exportação) ----
 const tmp=document.createElement("canvas"),ovCache=new Map();
 function ovFor(d,w,h){const k=d.id+"|"+w+"x"+h;let c=ovCache.get(k);if(!c){c=document.createElement("canvas");c.width=w;c.height=h;d.draw(c.getContext("2d"),w,h,mkRand(d.seed));ovCache.clear();ovCache.set(k,c)}return c}
@@ -253,18 +294,18 @@ function loop(){draw();ui();if(!video.paused&&!video.ended){if(video.currentTime
 function ui(){const L=trimB-trimA;$("seek").value=L>0?Math.max(0,Math.min(1000,(video.currentTime-trimA)/L*1000)):0;$("time").textContent=fmt(Math.max(0,video.currentTime-trimA))+" / "+fmt(L);$("play").textContent=video.paused?"▶":"❚❚";moveHead()}
 function redraw(){scheduleSave();if(video.paused)draw()}
 // ---- Carregar vídeo ----
-function layout(){if(!vw)return;const wrap=$("wrap"),maxW=Math.max(1,wrap.parentElement.clientWidth-2),maxH=Math.min(innerHeight*.7,760),k=Math.min(maxW/vw,maxH/vh,1);stage.style.width=Math.round(vw*k)+"px";stage.style.height=Math.round(vh*k)+"px"}
+function layout(){if(!vw)return;document.body.dataset.m=mtype;const wrap=$("wrap"),r=wrap.getBoundingClientRect(),maxW=Math.max(1,r.width-6),maxH=Math.max(1,r.height-6),k=Math.min(maxW/vw,maxH/vh,3);stage.style.width=Math.max(1,Math.round(vw*k))+"px";stage.style.height=Math.max(1,Math.round(vh*k))+"px"}
 function setMedia(f){if(!f)return;saveMedia(f);if(f.type.startsWith("image/"))setPhoto(f);else if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))setVideo(f);else status("Escolha uma foto ou um vídeo.","error")}
 function setPhoto(f){status("Carregando foto...","loading");video.pause();const u=URL.createObjectURL(f),img=new Image();
   img.onload=()=>{if(url)URL.revokeObjectURL(url);url=u;file=f;mtype="photo";photoImg=img;lastBlob=null;$("saveReady").classList.add("hidden");vw=img.naturalWidth;vh=img.naturalHeight;dur=0;const k=Math.min(1,1280/Math.max(vw,vh));pw=even(vw*k);ph=even(vh*k);cv.width=pw;cv.height=ph;
-    $("empty").style.display="none";stage.style.display="block";layout();["save","fx","ov","fr","bl","ft"].forEach(i=>$(i).classList.remove("hidden"));$("cp").classList.add("hidden");$("bar").classList.add("hidden");$("save").textContent="Salvar fotografia";$("mediaTitle").textContent="Sua fotografia";$("info").textContent=vw+" × "+vh+" px";
+    $("empty").style.display="none";stage.style.display="block";layout();["save","dock","fx","ov","fr","bl","ft"].forEach(i=>$(i).classList.remove("hidden"));$("cp").classList.add("hidden");$("bar").classList.add("hidden");$("save").textContent="Exportar";$("mediaTitle").textContent="Sua fotografia";$("info").textContent=vw+" × "+vh+" px";
     draw();chipsBuilt=true;buildChips();renderStickers();status("Foto carregada. Escolha efeitos, overlays, texto e stickers.","success")};
   img.onerror=()=>{URL.revokeObjectURL(u);status("Não consegui abrir esta foto neste navegador. Tente JPG ou PNG.","error")};img.src=u}
 function setVideo(f){if(!f)return;
-  mtype="video";$("save").textContent="Salvar vídeo MP4";$("mediaTitle").textContent="Seu vídeo";status("Carregando vídeo...","loading");video.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);file=f;lastBlob=null;chipsBuilt=false;$("saveReady").classList.add("hidden");
+  mtype="video";$("save").textContent="Exportar";$("mediaTitle").textContent="Seu vídeo";status("Carregando vídeo...","loading");video.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);file=f;lastBlob=null;chipsBuilt=false;$("saveReady").classList.add("hidden");
   video.onerror=()=>status("Não consegui abrir este vídeo neste navegador. Tente um MP4 (H.264).","error");
   video.onloadedmetadata=()=>{vw=video.videoWidth;vh=video.videoHeight;dur=video.duration||0;trimA=0;trimB=Math.min(dur,LIM);const k=Math.min(1,960/Math.max(vw,vh));pw=even(vw*k);ph=even(vh*k);cv.width=pw;cv.height=ph;
-    $("empty").classList.add("none");$("empty").style.display="none";stage.style.display="block";layout();["bar","save","fx","ov","fr","bl","cp","ft"].forEach(i=>$(i).classList.remove("hidden"));stage.style.display="block";
+    $("empty").classList.add("none");$("empty").style.display="none";stage.style.display="block";layout();["bar","save","dock","fx","ov","fr","bl","cp","ft"].forEach(i=>$(i).classList.remove("hidden"));stage.style.display="block";
     renderStickers();$("info").textContent=vw+" × "+vh+" · "+fmt(dur)+(dur>LIM?" (usaremos os primeiros 1:00)":"");try{video.currentTime=Math.min(.1,dur/2)}catch{}};
   video.onseeked=()=>{draw();ui();if(!chipsBuilt){chipsBuilt=true;buildChips();status("Vídeo carregado. Escolha efeitos, overlays e stickers.","success")}};
   video.src=url;video.load()}
@@ -320,9 +361,9 @@ $("gpGo").onclick=gpSearch;$("gpQ").addEventListener("keydown",e=>{if(e.key==="E
 
 function selItem(){return stickers.find(x=>x.id===selId)}
 function place(s,el){el.style.left=s.x*100+"%";el.style.top=s.y*100+"%";if(s.kind==="text"){const b=tBox(s);el.style.width=b.w*100+"%";el.style.height=b.h*100+"%"}else{el.style.width=s.w*100+"%";el.style.aspectRatio=s.img.naturalWidth+"/"+s.img.naturalHeight}el.style.transform="translate(-50%,-50%) rotate("+s.rot+"deg)"}
-function renderStickers(){scheduleSave();layer.replaceChildren();const sel=selItem();$("opBox").classList.toggle("hidden",!sel);if(sel){$("opRange").value=Math.round(sel.op*100);$("opVal").textContent=Math.round(sel.op*100)+"%"}
+function renderStickers(){scheduleSave();layer.replaceChildren();const sel=selItem();dkAdj(sel);$("opBox").classList.toggle("hidden",!sel);if(sel){$("opRange").value=Math.round(sel.op*100);$("opVal").textContent=Math.round(sel.op*100)+"%"}
   for(const s of stickers){const el=document.createElement("div"),on=s.id===selId;el.className="st"+(on?" sel":"");place(s,el);
-    el.addEventListener("pointerdown",e=>{if(e.target.closest(".st-del,.st-rot,.st-rs"))return;e.preventDefault();if(selId!==s.id){selId=s.id;stickers.push(...stickers.splice(stickers.indexOf(s),1));renderStickers();return begin(e,s,"move")}begin(e,s,"move")});
+    el.addEventListener("pointerdown",e=>{if(e.target.closest(".st-del,.st-rot,.st-rs"))return;e.preventDefault();if(selId!==s.id){selId=s.id;pickTool(s);stickers.push(...stickers.splice(stickers.indexOf(s),1));renderStickers();return begin(e,s,"move")}begin(e,s,"move")});
     if(on){const del=document.createElement("button");del.type="button";del.className="st-del";del.textContent="×";del.setAttribute("aria-label","Excluir");del.onclick=ev=>{ev.stopPropagation();stickers=stickers.filter(x=>x!==s);selId=null;renderStickers()};del.onpointerdown=ev=>ev.stopPropagation();
       const stem=document.createElement("span");stem.className="st-stem";const rot=document.createElement("button");rot.type="button";rot.className="st-rot";rot.textContent="↻";rot.setAttribute("aria-label","Girar");rot.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();begin(ev,s,"rot")};
       const rs=document.createElement("button");rs.type="button";rs.className="st-rs";rs.setAttribute("aria-label","Redimensionar");rs.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();begin(ev,s,"size")};el.append(del,stem,rot,rs)}
@@ -382,7 +423,7 @@ function renderTimeline(){const tl=$("tl"),on=mtype==="video"&&dur>0;tl.classLis
   let capRow=null;for(const s of stickers){let r;if(s.cap){if(!capRow){capRow=document.createElement("div");capRow.className="tl-row";rows.append(capRow)}r=capRow}else{r=document.createElement("div");r.className="tl-row";rows.append(r)}r.append(barEl(s.id===selId?" sel":"",s.t0==null?trimA:s.t0,s.t1==null?trimB:s.t1,s.kind==="text"?((s.text||"").split("\n")[0]||"Texto"):"Sticker",s))}
   moveHead()}
 let tdrag=null;
-function tlBegin(e,mode,s){e.preventDefault();e.stopPropagation();if(s&&selId!==s.id){selId=s.id;renderStickers()}tdrag={mode,s,t:tlTime(e),a0:s?(s.t0==null?trimA:s.t0):trimA,a1:s?(s.t1==null?trimB:s.t1):trimB}}
+function tlBegin(e,mode,s){e.preventDefault();e.stopPropagation();if(s&&selId!==s.id){selId=s.id;pickTool(s);renderStickers()}tdrag={mode,s,t:tlTime(e),a0:s?(s.t0==null?trimA:s.t0):trimA,a1:s?(s.t1==null?trimB:s.t1):trimB}}
 addEventListener("pointermove",e=>{if(!tdrag)return;const {mode,s}=tdrag,t=tlTime(e);
   if(!s){if(mode==="l"){trimA=Math.max(0,Math.min(t,trimB-.5));if(trimB-trimA>LIM)trimB=trimA+LIM;video.currentTime=trimA}else if(mode==="r"){trimB=Math.min(dur,Math.max(t,trimA+.5));if(trimB-trimA>LIM)trimA=trimB-LIM;video.currentTime=Math.max(trimA,trimB-.05)}}
   else if(mode==="l")s.t0=Math.max(trimA,Math.min(t,tdrag.a1-.2));
@@ -400,7 +441,7 @@ onAn("tmAll",s=>{s.t0=null;s.t1=null},"click");
 function addText(){if(!vw){status("Escolha uma foto ou um vídeo antes de adicionar texto.","error");return}
   const off=((stickers.length%5)-2)*.04,t={id:nextId++,kind:"text",text:"Seu texto",font:"poppins",color:"#ffffff",size:.07,bold:true,italic:false,align:"center",fx:"none",outline:true,outlineColor:"#000000",shadow:false,bg:false,bgColor:"#000000",x:.5+off,y:.5+off,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};
   stickers.push(t);selId=t.id;loadFont(fdef(t.font),t.bold,t.italic).then(()=>refresh(t));renderStickers();$("txText").focus();$("txText").select();status("Texto adicionado. Edite abaixo; arraste, redimensione ou gire na imagem.","success")}
-function syncTx(){const t=selItem(),on=!!t&&t.kind==="text";$("tx").classList.toggle("hidden",!on);if(!on)return;$("txSec").classList.remove("collapsed");document.querySelectorAll("#txFx .tx-btn").forEach(b=>b.classList.toggle("on",b.dataset.fx===(t.fx||"none")));$("txText").value=t.text;$("txFont").value=t.font;$("txB").classList.toggle("on",t.bold);$("txI").classList.toggle("on",t.italic);document.querySelectorAll("[data-al]").forEach(b=>b.classList.toggle("on",b.dataset.al===t.align));$("txSize").value=Math.round(t.size*100);$("txSizeVal").textContent=Math.round(t.size*100)+"%";$("txOut").checked=t.outline;$("txOutC").value=t.outlineColor;$("txSh").checked=t.shadow;$("txBg").checked=t.bg;$("txBgC").value=t.bgColor;$("txCol").value=t.color;document.querySelectorAll("#txColors .ft-dot").forEach(b=>b.classList.toggle("active",b.dataset.c===t.color))}
+function syncTx(){const t=selItem(),on=!!t&&t.kind==="text";$("tx").classList.toggle("hidden",!on);if(!on)return;if(activeTool!=="tx"&&activeTool!=="adj")setTool("tx");document.querySelectorAll("#txFx .tx-btn").forEach(b=>b.classList.toggle("on",b.dataset.fx===(t.fx||"none")));$("txText").value=t.text;$("txFont").value=t.font;$("txB").classList.toggle("on",t.bold);$("txI").classList.toggle("on",t.italic);document.querySelectorAll("[data-al]").forEach(b=>b.classList.toggle("on",b.dataset.al===t.align));$("txSize").value=Math.round(t.size*100);$("txSizeVal").textContent=Math.round(t.size*100)+"%";$("txOut").checked=t.outline;$("txOutC").value=t.outlineColor;$("txSh").checked=t.shadow;$("txBg").checked=t.bg;$("txBgC").value=t.bgColor;$("txCol").value=t.color;document.querySelectorAll("#txColors .ft-dot").forEach(b=>b.classList.toggle("active",b.dataset.c===t.color))}
 function refresh(s){if(s.el)place(s,s.el);redraw()}
 function onTx(id,fn,ev){$(id).addEventListener(ev||"input",()=>{const t=selItem();if(!t||t.kind!=="text")return;fn(t);refresh(t)})}
 const reload=t=>loadFont(fdef(t.font),t.bold,t.italic).then(()=>refresh(t));
@@ -448,6 +489,16 @@ async function genCaptions(){if(capBusy||mtype!=="video"||!file)return;capBusy=t
   finally{capBusy=false;$("cpGo").disabled=false}}
 $("cpGo").onclick=genCaptions;
 $("cpDel").onclick=()=>{stickers=stickers.filter(x=>!x.cap);selId=null;$("cpName").textContent="Desligado";renderStickers();renderTimeline();redraw();cpSay("Legendas removidas.")};
+// ---- App: ferramentas e painéis ----
+document.querySelectorAll(".asheet .fx").forEach(e=>e.classList.remove("collapsed"));let activeTool=null;const TOOLNAME={tx:"Texto",st:"Stickers",fx:"Efeitos",ov:"Overlays",fr:"Molduras",cp:"Legendas automáticas",bl:"Fundo desfocado",ft:"Rodapé em degradê",adj:"Ajustar item"};
+function setTool(n){activeTool=n||null;document.querySelectorAll(".asheet .fx").forEach(e=>e.classList.toggle("act",e.dataset.tool===activeTool));document.querySelectorAll(".dk").forEach(b=>b.classList.toggle("on",b.dataset.tool===activeTool));$("sheet").classList.toggle("open",!!activeTool);$("shTitle").textContent=TOOLNAME[activeTool]||"";if(activeTool)$("sheet").scrollTop=0;requestAnimationFrame(layout)}
+function pickTool(s){setTool(s.kind==="text"?"tx":"adj")}
+function dkAdj(sel){const a=document.querySelector('.dk[data-tool="adj"]');if(a)a.classList.toggle("hidden",!sel);if(!sel&&activeTool==="adj")setTool(null)}
+$("dock").onclick=e=>{const b=e.target.closest(".dk");if(b)setTool(activeTool===b.dataset.tool?null:b.dataset.tool)};
+$("shClose").onclick=()=>setTool(null);
+$("txTime").onclick=()=>setTool("adj");
+$("delSel").onclick=()=>{const t=selItem();if(!t)return;stickers=stickers.filter(x=>x!==t);selId=null;renderStickers();setTool(null)};
+try{new ResizeObserver(()=>layout()).observe($("wrap"))}catch{}
 // ---- Autosave (IndexedDB, só no seu aparelho) ----
 const IDBN="stickers-autosave";
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
