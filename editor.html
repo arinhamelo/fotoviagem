@@ -36,6 +36,8 @@
 .tl-bar{position:absolute;top:2px;bottom:2px;border-radius:7px;background:#cdbff0;border:2px solid transparent;overflow:hidden;display:flex;align-items:center;font-size:10px;font-weight:700;color:#4a3b78;white-space:nowrap;cursor:grab;touch-action:none}.tl-bar span{flex:1;padding:0 18px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .tl-bar.sel{border-color:var(--accent);background:#b9a6ec}.tl-bar.vid{background:#9fe0d7;color:#17635a;cursor:default}
 .tl-h{position:absolute;top:0;bottom:0;width:16px;background:rgba(0,0,0,.2);touch-action:none;cursor:ew-resize}.tl-h.l{left:0}.tl-h.r{right:0}.tl-head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#e63946;pointer-events:none;z-index:3}
+.tx-fxl{font-size:12px;font-weight:700;margin-top:4px}.tx-fx{flex-wrap:wrap}.tx-fx .tx-btn{flex:0 0 auto;padding:7px 10px;font-size:12px}
+.gp{margin:10px 0 4px}.gp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:13px}.gp .item img{display:block;width:100%;height:78px;object-fit:contain}.gp-pow{font-size:10px;font-weight:700;letter-spacing:.06em;color:#7a766c;margin-top:8px;text-align:right}
 .panel{padding:20px;display:flex;flex-direction:column;gap:14px}.panel h2{font-size:16px;margin:0}.small{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
 .cats{display:flex;flex-wrap:wrap;gap:10px}.cat{border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px 18px;font-size:12px;font-weight:700;color:#514e46}.cat:hover{border-color:var(--tiffany-dark);background:#effbf9}
 .back{border:0;background:transparent;color:var(--tiffany-dark);font-size:12px;font-weight:700;padding:4px 0}.lib{padding:12px;border:1px solid var(--line);border-radius:10px}
@@ -58,31 +60,34 @@
 </div>
 <div class="bar hidden" id="bar"><button id="play" type="button" aria-label="Tocar ou pausar">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo"><span id="time">0:00 / 0:00</span></div>
 <div class="tl hidden" id="tl"><div class="tl-ruler" id="tlRuler"></div><div class="tl-wrap"><div id="tlRows"></div><div class="tl-head" id="tlHead"></div></div></div>
-<div class="acts"><div class="prog hidden" id="prog"><i id="progBar"></i></div><button class="primary hidden" id="save" type="button">Salvar vídeo MP4</button><button class="secondary hidden" id="saveReady" type="button">Vídeo pronto: toque para salvar</button><button class="secondary hidden" id="cancel" type="button">Cancelar</button></div>
 <div class="fx hidden collapsed" id="fx"><div class="fx-head"><span>Efeitos do vídeo</span><span class="muted" id="fxName">Original</span></div><div class="fx-strip" id="fxStrip"></div><div class="fx-int hidden" id="fxInt"><span>Intensidade</span><input type="range" id="fxRange" min="0" max="100" value="100" aria-label="Intensidade do efeito"><span id="fxVal">100%</span></div></div>
 <div class="fx hidden collapsed" id="ov"><div class="fx-head"><span>Overlays</span><span class="muted" id="ovName">Nenhum</span></div><div class="fx-strip" id="ovStrip"></div><div class="fx-int hidden" id="ovInt"><span>Intensidade</span><input type="range" id="ovRange" min="0" max="100" value="100" aria-label="Intensidade do overlay"><span id="ovVal">100%</span></div></div>
 <div class="fx hidden collapsed" id="fr"><div class="fx-head"><span>Molduras</span><span class="muted" id="frName">Nenhuma</span></div><div class="fx-strip" id="frStrip"></div></div>
 <div class="fx hidden collapsed" id="ft"><div class="fx-head"><span>Rodapé em degradê</span><span class="muted" id="ftName">Desligado</span></div><div class="ft-sw" id="ftSw"></div><div class="tx-row" style="margin-bottom:8px"><label class="ft-btn"><input type="color" id="ftCol" value="#000000" aria-label="Escolher cor do rodapé"><span>Escolher cor</span></label><button type="button" class="ft-btn" id="ftEye">Conta-gotas</button></div><div class="hidden" id="ftCtl"><div class="fx-int"><span>Altura</span><input type="range" id="ftH" min="10" max="80" value="35" aria-label="Altura do rodapé"><span id="ftHVal">35%</span></div><div class="fx-int"><span>Intensidade</span><input type="range" id="ftK" min="0" max="100" value="100" aria-label="Intensidade do rodapé"><span id="ftKVal">100%</span></div></div></div>
+<div class="acts"><div class="prog hidden" id="prog"><i id="progBar"></i></div><button class="primary hidden" id="save" type="button">Salvar vídeo MP4</button><button class="secondary hidden" id="saveReady" type="button">Vídeo pronto: toque para salvar</button><button class="secondary hidden" id="cancel" type="button">Cancelar</button></div>
 </section>
 <aside class="card panel">
-<h2>Texto</h2><button class="secondary" id="addText" type="button">+ Adicionar texto</button>
+<div class="fx collapsed" id="txSec"><div class="fx-head"><span>Texto</span><span class="muted" id="txHint">Toque para abrir</span></div><button class="secondary" id="addText" type="button">+ Adicionar texto</button>
 <div class="tx hidden" id="tx"><textarea id="txText" maxlength="200" aria-label="Texto" placeholder="Digite o texto"></textarea><select id="txFont" aria-label="Fonte"></select>
 <div class="tx-row"><button type="button" class="tx-btn" id="txB" aria-label="Negrito"><b>B</b></button><button type="button" class="tx-btn" id="txI" aria-label="Itálico"><i>I</i></button><button type="button" class="tx-btn" data-al="left">Esq.</button><button type="button" class="tx-btn" data-al="center">Centro</button><button type="button" class="tx-btn" data-al="right">Dir.</button></div>
 <div class="fx-int" style="margin:0"><span>Tamanho</span><input type="range" id="txSize" min="3" max="25" value="7" aria-label="Tamanho do texto"><span id="txSizeVal">7%</span></div>
 <div class="tx-row" id="txColors"><input type="color" id="txCol" value="#ffffff" aria-label="Escolher cor do texto"></div>
+<div class="tx-fxl">Efeito do texto</div><div class="tx-row tx-fx" id="txFx"></div>
 <div class="tx-row"><label class="tg"><input type="checkbox" id="txOut"> Contorno</label><input type="color" id="txOutC" value="#000000" aria-label="Cor do contorno"><label class="tg"><input type="checkbox" id="txSh"> Sombra</label></div>
 <div class="tx-row"><label class="tg"><input type="checkbox" id="txBg"> Fundo</label><input type="color" id="txBgC" value="#000000" aria-label="Cor do fundo"></div>
-<button class="secondary" id="txDel" type="button">Remover texto</button></div>
-<h2>Stickers</h2><p class="small">Escolha uma categoria e toque no sticker para colocá-lo no vídeo. Arraste para mover, use as alças para redimensionar e girar.</p>
+<button class="secondary" id="txDel" type="button">Remover texto</button></div></div>
+<div class="fx collapsed" id="stSec"><div class="fx-head"><span>Stickers</span><span class="muted" id="stHint">Toque para abrir</span></div><p class="small">Escolha uma categoria e toque no sticker para colocá-lo no vídeo. Arraste para mover, use as alças para redimensionar e girar.</p>
+<div class="gp"><div class="tx-row"><input id="gpQ" type="search" placeholder="Buscar stickers no GIPHY" aria-label="Buscar stickers no GIPHY"><button type="button" class="tx-btn" id="gpGo">Buscar</button></div><div class="grid hidden" id="gpGrid"></div><div class="small hidden" id="gpMsg"></div><div class="gp-pow hidden" id="gpPow">POWERED BY GIPHY</div></div>
 <div id="catBox"><div class="cats" id="cats"></div></div>
 <div class="lib hidden" id="lib"><button class="back" id="backCats" type="button">← Todas as categorias</button><h3 id="catName" style="font-size:13px;margin:8px 0 0"></h3><div class="grid" id="items"></div><p class="small hidden" id="noItems" style="margin-top:8px">Nenhum sticker nesta categoria.</p></div>
-<div class="fx-int hidden" id="opBox" style="margin:0"><span>Opacidade</span><input type="range" id="opRange" min="10" max="100" value="100" aria-label="Opacidade do sticker"><span id="opVal">100%</span></div>
+<div class="fx-int hidden" id="opBox" style="margin:0"><span>Opacidade</span><input type="range" id="opRange" min="10" max="100" value="100" aria-label="Opacidade do sticker"><span id="opVal">100%</span></div></div>
 <div class="tx hidden" id="anBox"><div class="tx-row"><button type="button" class="tx-btn" id="tmIn">▶ Começar aqui</button><button type="button" class="tx-btn" id="tmOut">■ Terminar aqui</button><button type="button" class="tx-btn" id="tmAll">Sempre</button></div>
 <div class="tx-row"><select id="anIn" aria-label="Animação de entrada" style="flex:1"><option value="none">Entrada: nenhuma</option><option value="fade">Entrada: aparecer</option><option value="pop">Entrada: pop</option><option value="up">Entrada: subir</option><option value="left">Entrada: deslizar</option><option value="zoom">Entrada: zoom</option></select><select id="anOut" aria-label="Animação de saída" style="flex:1"><option value="none">Saída: nenhuma</option><option value="fade">Saída: sumir</option><option value="pop">Saída: pop</option><option value="down">Saída: descer</option></select></div>
 <div class="fx-int" style="margin:0"><span>Duração</span><input type="range" id="anDur" min="2" max="15" value="4" aria-label="Duração da animação"><span id="anDurVal">0,4 s</span></div></div>
 <div id="status" class="status">Escolha uma foto ou um vídeo para começar.</div>
-<p class="small">Fotos saem em PNG na resolução original (até 4096 px). Vídeos saem em MP4 com o áudio original, em até 1080p e 60 s. Stickers GIF ficam parados; para GIF animado em foto use o <a href="/classico">editor clássico</a>.</p>
+<p class="small">Fotos saem em PNG na resolução original (até 4096 px). Vídeos saem em MP4 com o áudio original, em até 1080p e 60 s. Stickers GIF animam no vídeo; em foto o PNG sai com o primeiro quadro.</p>
 <button class="secondary" id="change" type="button">Trocar foto ou vídeo</button>
+<button class="secondary" id="reset" type="button">Começar do zero</button>
 </aside>
 </main>
 <footer class="footer">Stickers by Arinha Melo · Suas fotos e vídeos continuam seus. O arquivo original não é enviado ao servidor.</footer>
@@ -160,17 +165,49 @@ function loadFont(f,bold,italic){const w=bold&&f.files["700"]?"700":"400",k=w+(i
 const fontStr=(t,px)=>(t.italic?"italic ":"")+(t.bold?700:400)+" "+px+'px "'+fdef(t.font).fam+'",'+fdef(t.font).fb,mctx=document.createElement("canvas").getContext("2d");
 function tLayout(t,h,c){c=c||mctx;const px=t.size*h;c.font=fontStr(t,px);const lines=(t.text||"").split("\n"),lh=px*1.2,tw=Math.max(px*.6,...lines.map(l=>c.measureText(l).width));return{px,lines,lh,tw,th:lines.length*lh,pad:px*.25}}
 function tBox(t){const L=tLayout(t,ph);return{w:(L.tw+2*L.pad)/pw,h:(L.th+2*L.pad)/ph}}
-function drawText(c,t,w,h,a){if(!(t.text||"").trim())return;const L=tLayout(t,h,c);c.save();c.globalAlpha=t.op*a.al;c.translate(w*t.x+a.dx,h*t.y+a.dy);c.scale(a.sc,a.sc);c.rotate(t.rot*Math.PI/180);
+const TFX=[["none","Normal"],["neon","Neon"],["glow","Brilho"],["glitter","Glitter ✨"],["shine","Reflexo"],["gold","Dourado"],["rainbow","Arco-íris"],["sunset","Pôr do sol"],["d3","3D"],["retro","Retrô"],["glitch","Glitch"],["type","Digitando"],["wave","Onda"],["bounce","Pulinho"]];
+function star(c,x,y,r,al,col){c.save();c.globalAlpha*=al;c.fillStyle=col;c.translate(x,y);c.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.22:r,an=i*Math.PI/4;c.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}c.closePath();c.fill();c.restore()}
+function drawText(c,t,w,h,a){if(!(t.text||"").trim())return;const L=tLayout(t,h,c),fx=t.fx||"none",T=a.T,tt=T==null?0:T;c.save();c.globalAlpha=t.op*a.al;c.translate(w*t.x+a.dx,h*t.y+a.dy);c.scale(a.sc,a.sc);c.rotate(t.rot*Math.PI/180);
   if(t.bg){const bw=L.tw+2*L.pad,bh=L.th+2*L.pad;c.fillStyle=t.bgColor;c.beginPath();if(c.roundRect)c.roundRect(-bw/2,-bh/2,bw,bh,L.px*.3);else c.rect(-bw/2,-bh/2,bw,bh);c.fill()}
-  c.font=fontStr(t,L.px);c.textBaseline="middle";c.textAlign=t.align;c.lineJoin="round";c.miterLimit=2;const ax=t.align==="left"?-L.tw/2:t.align==="right"?L.tw/2:0;
-  if(t.shadow){c.shadowColor="rgba(0,0,0,.6)";c.shadowBlur=L.px*.16;c.shadowOffsetY=L.px*.05}
-  L.lines.forEach((ln,i)=>{const y=-L.th/2+L.lh*(i+.5);if(t.outline){c.lineWidth=L.px*.14;c.strokeStyle=t.outlineColor;c.strokeText(ln,ax,y)}c.fillStyle=t.color;c.fillText(ln,ax,y)});c.restore()}
-function anim(s,w,h,T){if(T==null)return{al:1,sc:1,dx:0,dy:0};const a0=s.t0==null?trimA:s.t0,a1=s.t1==null?trimB:s.t1;if(T<a0||T>a1)return null;
-  const d=Math.max(.05,s.ad||.4),pi=Math.max(0,Math.min(1,(T-a0)/d)),po=Math.max(0,Math.min(1,(a1-T)/d)),eo=x=>1-Math.pow(1-x,3),eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2),o={al:1,sc:1,dx:0,dy:0};
+  c.font=fontStr(t,L.px);c.textBaseline="middle";c.lineJoin="round";c.miterLimit=2;const px=L.px,perChar=fx==="type"||fx==="wave"||fx==="bounce";
+  const ax=t.align==="left"?-L.tw/2:t.align==="right"?L.tw/2:0;
+  // gradiente / preenchimento
+  let fill=t.color;const top=-L.th/2,bot=L.th/2;
+  const grad=st=>{const g=c.createLinearGradient(0,top,0,bot);st.forEach(([o,col])=>g.addColorStop(o,col));return g};
+  if(fx==="gold")fill=grad([[0,"#fff4b0"],[.45,"#f2b632"],[.55,"#a8661a"],[1,"#ffe28a"]]);
+  else if(fx==="sunset")fill=grad([[0,"#ffd166"],[.5,"#ff6b9a"],[1,"#7b4bff"]]);
+  else if(fx==="rainbow"){const g=c.createLinearGradient(-L.tw/2,0,L.tw/2,0),sh=(tt*.25)%1;for(let i=0;i<=6;i++)g.addColorStop(i/6,`hsl(${((i/6+sh)%1)*360},95%,62%)`);fill=g}
+  else if(fx==="shine"){const g=c.createLinearGradient(-L.tw/2,0,L.tw/2,0),p=T==null?.5:((tt*.5)%1.6)-.3;g.addColorStop(0,t.color);g.addColorStop(Math.max(0,Math.min(1,p-.12)),t.color);g.addColorStop(Math.max(0,Math.min(1,p)),"#ffffff");g.addColorStop(Math.max(0,Math.min(1,p+.12)),t.color);g.addColorStop(1,t.color);fill=g}
+  // posições por linha/caractere
+  const items=[];let cnt=0;
+  L.lines.forEach((ln,i)=>{const y=-L.th/2+L.lh*(i+.5);
+    if(!perChar){items.push({s:ln,x:ax,y,al:t.align});return}
+    const lw=c.measureText(ln).width;let x0=t.align==="left"?-L.tw/2:t.align==="right"?L.tw/2-lw:-lw/2,k=0;
+    for(const ch of ln){const cw=c.measureText(ch).width;let dy=0,vis=1;
+      if(fx==="wave")dy=Math.sin(tt*5+k*.55)*px*.14;
+      else if(fx==="bounce"){const ph=((tt*1.6-k*.09)%1+1)%1;dy=-Math.abs(Math.sin(ph*Math.PI))*px*.22*(ph<.6?1:0)}
+      else if(fx==="type"&&T!=null){vis=cnt<Math.floor(a.el/.06)?1:0}
+      items.push({s:ch,x:x0,y:y+dy,al:"left",vis});x0+=cw;k++;cnt++}});
+  const paint=(dx,dy,fillS,strokeS,sw)=>{c.textAlign="left";for(const it of items){if(it.vis===0)continue;c.textAlign=it.al;if(strokeS){c.lineWidth=sw;c.strokeStyle=strokeS;c.strokeText(it.s,it.x+dx,it.y+dy)}if(fillS){c.fillStyle=fillS;c.fillText(it.s,it.x+dx,it.y+dy)}}};
+  c.textAlign=t.align;
+  if(t.shadow&&fx!=="neon"&&fx!=="glow"){c.shadowColor="rgba(0,0,0,.6)";c.shadowBlur=px*.16;c.shadowOffsetY=px*.05}
+  if(fx==="neon"){const col=t.color;c.shadowColor=col;for(const k of [.5,.25,.1]){c.shadowBlur=px*k*1.4;paint(0,0,null,col,px*.07)}c.shadowBlur=px*.1;paint(0,0,"#ffffff",null)}
+  else if(fx==="glow"){c.shadowColor=t.color;for(const k of [.55,.3]){c.shadowBlur=px*k;paint(0,0,fill,null)}c.shadowBlur=0;if(t.outline)paint(0,0,null,t.outlineColor,px*.1);paint(0,0,fill,null)}
+  else if(fx==="d3"){const d=px*.045;for(let i=10;i>=1;i--)paint(i*d*.6,i*d*.6,t.outlineColor==="#000000"?"#3a2a63":t.outlineColor,null);if(t.outline)paint(0,0,null,t.outlineColor,px*.12);paint(0,0,fill,null)}
+  else if(fx==="retro"){paint(px*.07,px*.07,"#00d1ff",null);paint(px*.04,px*.04,"#ff4fa3",null);if(t.outline)paint(0,0,null,t.outlineColor,px*.1);paint(0,0,fill,null)}
+  else if(fx==="glitch"){const j=T==null?0:Math.floor(tt*10),r=(n)=>{const v=Math.sin(j*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)},o=px*.05*(1+r(1)*(T==null?0:1));c.globalCompositeOperation="lighter";paint(-o,0,"#ff2d6f",null);paint(o,0,"#19e3ff",null);c.globalCompositeOperation="source-over";if(T!=null&&r(2)>.8)c.translate(px*.06*(r(3)-.5),0);paint(0,0,fill,null)}
+  else{if(t.outline)paint(0,0,null,t.outlineColor,px*.14);paint(0,0,fill,null)}
+  c.shadowColor="transparent";
+  if(fx==="glitter"||fx==="neon"&&false){const N=Math.max(8,Math.round(L.tw/px*5)),bw=L.tw+px*.2,bh=L.th+px*.1;for(let i=0;i<N;i++){const hx=Math.sin(i*91.7)*43758.5,hy=Math.sin(i*47.3+3)*24634.6,rx=hx-Math.floor(hx),ry=hy-Math.floor(hy),ph=(tt*1.4+i*.37)%1,al=T==null?(i%3?0:1):Math.max(0,Math.sin(ph*Math.PI));if(al<.05)continue;c.shadowColor="rgba(255,196,60,.95)";c.shadowBlur=px*.18;star(c,(rx-.5)*bw,(ry-.5)*bh,px*(.16+.2*((i*7)%5)/5),al,i%2?"#ffffff":"#ffe27a");c.shadowBlur=0}}
+  c.restore()}
+let live=false;
+function anim(s,w,h,T){if(T==null)return{al:1,sc:1,dx:0,dy:0,T:null,el:live?performance.now()/1000:0};const a0=s.t0==null?trimA:s.t0,a1=s.t1==null?trimB:s.t1;if(T<a0||T>a1)return null;
+  const d=Math.max(.05,s.ad||.4),pi=Math.max(0,Math.min(1,(T-a0)/d)),po=Math.max(0,Math.min(1,(a1-T)/d)),eo=x=>1-Math.pow(1-x,3),eb=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2),o={al:1,sc:1,dx:0,dy:0,T,el:T-a0};
   if(s.anIn==="fade")o.al*=pi;else if(s.anIn==="pop"){o.sc*=eb(pi);o.al*=Math.min(1,pi*4)}else if(s.anIn==="up"){o.dy+=(1-eo(pi))*.08*h;o.al*=pi}else if(s.anIn==="left"){o.dx-=(1-eo(pi))*.12*w;o.al*=pi}else if(s.anIn==="zoom"){o.sc*=.6+.4*eo(pi);o.al*=pi}
   if(s.anOut==="fade")o.al*=po;else if(s.anOut==="pop"){o.sc*=eo(po);o.al*=Math.min(1,po*4)}else if(s.anOut==="down"){o.dy+=(1-eo(po))*.08*h;o.al*=po}
   return o}
-function drawItem(c,s,w,h,T){const a=anim(s,w,h,T);if(!a)return;if(s.kind==="text")return drawText(c,s,w,h,a);const sw=w*s.w,sh=sw*(s.img.naturalHeight/s.img.naturalWidth);c.save();c.globalAlpha=s.op*a.al;c.translate(w*s.x+a.dx,h*s.y+a.dy);c.scale(a.sc,a.sc);c.rotate(s.rot*Math.PI/180);c.drawImage(s.img,-sw/2,-sh/2,sw,sh);c.restore()}
+function drawItem(c,s,w,h,T){const a=anim(s,w,h,T);if(!a)return;if(s.kind==="text")return drawText(c,s,w,h,a);const sw=w*s.w,sh=sw*(s.img.naturalHeight/s.img.naturalWidth);c.save();c.globalAlpha=s.op*a.al;c.translate(w*s.x+a.dx,h*s.y+a.dy);c.scale(a.sc,a.sc);c.rotate(s.rot*Math.PI/180);c.drawImage(s.frames?frameAt(s.frames,a.el):s.img,-sw/2,-sh/2,sw,sh);c.restore()}
+function frameAt(g,t){if(g.frames.length<2||g.total<=0)return g.frames[0].c;t=((t%g.total)+g.total)%g.total;let k=0;for(let i=0;i<g.frames.length;i++){if(g.frames[i].t<=t)k=i;else break}return g.frames[k].c}
 const frPaper=(sd,tp,bt,col)=>(c,w,h)=>{const m=Math.min(w,h),a=m*sd,t=m*tp,b=m*bt;c.save();c.fillStyle=col;c.fillRect(0,0,w,t);c.fillRect(0,h-b,w,b);c.fillRect(0,t,a,h-t-b);c.fillRect(w-a,t,a,h-t-b);c.strokeStyle="rgba(0,0,0,.14)";c.lineWidth=Math.max(1,m*.002);c.strokeRect(a,t,w-2*a,h-t-b);c.restore()};
 const frFilm=vert=>(c,w,h)=>{const m=Math.min(w,h),bw=m*.11,hole=bw*.42,gap=bw*.85,hw=vert?hole:hole*.72,hh=vert?hole*.72:hole;c.save();c.fillStyle="#15110d";if(vert){c.fillRect(0,0,bw,h);c.fillRect(w-bw,0,bw,h)}else{c.fillRect(0,0,w,bw);c.fillRect(0,h-bw,w,bw)}
   c.fillStyle="#f1ead9";const hl=(x,y)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,hw,hh,hole*.2);else c.rect(x,y,hw,hh);c.fill()};
@@ -186,13 +223,14 @@ function compose(c,src,w,h,withStickers,T){
   if(S.frame)S.frame.draw(c,w,h);
   if(withStickers)for(const s of stickers)drawItem(c,s,w,h,T)}
 const srcEl=()=>mtype==="photo"?photoImg:video;
-function draw(){if(!vw||(mtype==="video"&&video.readyState<2))return;compose(pc,srcEl(),pw,ph,true,mtype==="video"?video.currentTime:null)}
+function draw(){if(!vw||(mtype==="video"&&video.readyState<2))return;live=true;try{compose(pc,srcEl(),pw,ph,true,mtype==="video"?video.currentTime:null)}finally{live=false}}
+(function tick(){if(mtype==="photo"&&!busy&&stickers.some(x=>x.frames))draw();requestAnimationFrame(tick)})();
 function loop(){draw();ui();if(!video.paused&&!video.ended){if(video.currentTime>=trimB){video.currentTime=trimA}raf=requestAnimationFrame(loop)}else raf=0}
 function ui(){const L=trimB-trimA;$("seek").value=L>0?Math.max(0,Math.min(1000,(video.currentTime-trimA)/L*1000)):0;$("time").textContent=fmt(Math.max(0,video.currentTime-trimA))+" / "+fmt(L);$("play").textContent=video.paused?"▶":"❚❚";moveHead()}
-function redraw(){if(video.paused)draw()}
+function redraw(){scheduleSave();if(video.paused)draw()}
 // ---- Carregar vídeo ----
 function layout(){if(!vw)return;const wrap=$("wrap"),maxW=Math.max(1,wrap.parentElement.clientWidth-2),maxH=Math.min(innerHeight*.7,760),k=Math.min(maxW/vw,maxH/vh,1);stage.style.width=Math.round(vw*k)+"px";stage.style.height=Math.round(vh*k)+"px"}
-function setMedia(f){if(!f)return;if(f.type.startsWith("image/"))setPhoto(f);else if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))setVideo(f);else status("Escolha uma foto ou um vídeo.","error")}
+function setMedia(f){if(!f)return;saveMedia(f);if(f.type.startsWith("image/"))setPhoto(f);else if(f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm)$/i.test(f.name))setVideo(f);else status("Escolha uma foto ou um vídeo.","error")}
 function setPhoto(f){status("Carregando foto...","loading");video.pause();const u=URL.createObjectURL(f),img=new Image();
   img.onload=()=>{if(url)URL.revokeObjectURL(url);url=u;file=f;mtype="photo";photoImg=img;lastBlob=null;$("saveReady").classList.add("hidden");vw=img.naturalWidth;vh=img.naturalHeight;dur=0;const k=Math.min(1,1280/Math.max(vw,vh));pw=even(vw*k);ph=even(vh*k);cv.width=pw;cv.height=ph;
     $("empty").style.display="none";stage.style.display="block";layout();["save","fx","ov","fr","ft"].forEach(i=>$(i).classList.remove("hidden"));$("bar").classList.add("hidden");$("save").textContent="Salvar fotografia";$("mediaTitle").textContent="Sua fotografia";$("info").textContent=vw+" × "+vh+" px";
@@ -235,10 +273,30 @@ async function openCat(c){let token="";if(c.protected){const password=prompt("Es
     for(const it of data.items){const b=document.createElement("button");b.type="button";b.className="item";const im=document.createElement("img");im.src=it.url;im.alt="Sticker";b.append(im);b.onclick=()=>{if(!vw){status("Escolha uma foto ou um vídeo antes de inserir o sticker.","error");return}addSticker(it.url,/\.gif$/i.test(it.key||""))};g.append(b)}
     $("noItems").classList.toggle("hidden",data.items.length>0);$("catBox").classList.add("hidden");$("lib").classList.remove("hidden");status(data.items.length?"Toque em um sticker para inserir.":"Nenhum sticker nesta categoria.","success")}catch(e){status(e.message,"error")}}
 $("backCats").onclick=()=>{$("lib").classList.add("hidden");$("catBox").classList.remove("hidden")};
-function addSticker(u,gif){const img=new Image();img.onload=()=>{const off=((stickers.length%5)-2)*.05,s={id:nextId++,img,url:u,x:.5+off,y:.5+off,w:.4,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};stickers.push(s);selId=s.id;renderStickers();status("Sticker adicionado ("+stickers.length+"). Arraste, redimensione ou gire."+(gif?" GIFs ficam parados no vídeo final.":""),"success")};img.onerror=()=>status("Não foi possível carregar este sticker.","error");img.src=u}
+function addStatic(u,gif){const img=new Image();img.onload=()=>{const off=((stickers.length%5)-2)*.05,s={id:nextId++,img,url:u,x:.5+off,y:.5+off,w:.4,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};stickers.push(s);selId=s.id;renderStickers();status("Sticker adicionado ("+stickers.length+"). Arraste, redimensione ou gire."+"","success")};img.onerror=()=>status("Não foi possível carregar este sticker.","error");img.src=u}
+const GIF_URL="https://cdn.jsdelivr.net/npm/gifuct-js@2.1.2/+esm";let gifLib=null;
+async function decodeGif(buf){gifLib=gifLib||await import(GIF_URL);const g=gifLib.parseGIF(buf),fr=gifLib.decompressFrames(g,true),W=g.lsd.width,H=g.lsd.height;
+  if(fr.length<2||W*H*fr.length>90e6)return null;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const cx=cv.getContext("2d",{willReadFrequently:true}),tmp=document.createElement("canvas"),tx=tmp.getContext("2d"),frames=[];let t=0,prev=null,snap=null;
+  for(const f of fr){if(prev){if(prev.disposalType===2)cx.clearRect(prev.dims.left,prev.dims.top,prev.dims.width,prev.dims.height);else if(prev.disposalType===3&&snap)cx.putImageData(snap,0,0)}
+    snap=f.disposalType===3?cx.getImageData(0,0,W,H):null;
+    tmp.width=f.dims.width;tmp.height=f.dims.height;tx.putImageData(new ImageData(f.patch,f.dims.width,f.dims.height),0,0);cx.drawImage(tmp,f.dims.left,f.dims.top);
+    const c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(cv,0,0);frames.push({c,t});t+=Math.max(.02,(f.delay||100)/1000);prev=f}
+  return{frames,total:t,w:W,h:H}}
+async function loadAnim(u){try{const r=await fetch(u);if(!r.ok)return null;const buf=await r.arrayBuffer(),b=new Uint8Array(buf,0,4);if(!(b[0]===71&&b[1]===73&&b[2]===70))return null;return await decodeGif(buf)}catch{return null}}
+function addSticker(u,gif){status("Carregando sticker...","loading");loadAnim(u).then(a=>{if(!a)return addStatic(u,gif);
+  const off=((stickers.length%5)-2)*.05,s={id:nextId++,img:{naturalWidth:a.w,naturalHeight:a.h},frames:a,animated:true,url:u,x:.5+off,y:.5+off,w:.4,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};stickers.push(s);selId=s.id;renderStickers();status("Sticker animado adicionado ("+stickers.length+"). Arraste, redimensione ou gire.","success")})}
+// ---- GIPHY ----
+let gpFirst=true;
+async function gpSearch(){const q=$("gpQ").value.trim(),g=$("gpGrid"),m=$("gpMsg");m.classList.remove("hidden");m.textContent="Buscando...";
+  try{const r=await fetch("/api/giphy/search?q="+encodeURIComponent(q)),d=await r.json();if(!r.ok){m.textContent=d.error==="no_key"?"GIPHY ainda não está configurado.":"O GIPHY não respondeu agora. Tente de novo em instantes.";return}
+    g.replaceChildren();for(const it of d.items){const b=document.createElement("button");b.type="button";b.className="item";const im=document.createElement("img");im.src=it.still;im.alt=it.title||"Sticker";im.loading="lazy";b.append(im);b.onclick=()=>{if(!vw){status("Escolha uma foto ou um vídeo antes de inserir o sticker.","error");return}addSticker("/api/giphy/media?u="+encodeURIComponent(it.gif),true)};g.append(b)}
+    g.classList.toggle("hidden",!d.items.length);$("gpPow").classList.toggle("hidden",!d.items.length);m.textContent=d.items.length?(q?"":"Em alta agora"):"Nada encontrado."}catch{m.textContent="Sem conexão com o GIPHY."}}
+$("gpGo").onclick=gpSearch;$("gpQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();gpSearch()}});$("gpQ").addEventListener("focus",()=>{if(gpFirst){gpFirst=false;gpSearch()}});
+
 function selItem(){return stickers.find(x=>x.id===selId)}
 function place(s,el){el.style.left=s.x*100+"%";el.style.top=s.y*100+"%";if(s.kind==="text"){const b=tBox(s);el.style.width=b.w*100+"%";el.style.height=b.h*100+"%"}else{el.style.width=s.w*100+"%";el.style.aspectRatio=s.img.naturalWidth+"/"+s.img.naturalHeight}el.style.transform="translate(-50%,-50%) rotate("+s.rot+"deg)"}
-function renderStickers(){layer.replaceChildren();const sel=selItem();$("opBox").classList.toggle("hidden",!sel);if(sel){$("opRange").value=Math.round(sel.op*100);$("opVal").textContent=Math.round(sel.op*100)+"%"}
+function renderStickers(){scheduleSave();layer.replaceChildren();const sel=selItem();$("opBox").classList.toggle("hidden",!sel);if(sel){$("opRange").value=Math.round(sel.op*100);$("opVal").textContent=Math.round(sel.op*100)+"%"}
   for(const s of stickers){const el=document.createElement("div"),on=s.id===selId;el.className="st"+(on?" sel":"");place(s,el);
     el.addEventListener("pointerdown",e=>{if(e.target.closest(".st-del,.st-rot,.st-rs"))return;e.preventDefault();if(selId!==s.id){selId=s.id;stickers.push(...stickers.splice(stickers.indexOf(s),1));renderStickers();return begin(e,s,"move")}begin(e,s,"move")});
     if(on){const del=document.createElement("button");del.type="button";del.className="st-del";del.textContent="×";del.setAttribute("aria-label","Excluir");del.onclick=ev=>{ev.stopPropagation();stickers=stickers.filter(x=>x!==s);selId=null;renderStickers()};del.onpointerdown=ev=>ev.stopPropagation();
@@ -316,14 +374,15 @@ onAn("tmIn",s=>{s.t0=Math.max(trimA,Math.min(video.currentTime,(s.t1==null?trimB
 onAn("tmOut",s=>{s.t1=Math.min(trimB,Math.max(video.currentTime,(s.t0==null?trimA:s.t0)+.2))},"click");
 onAn("tmAll",s=>{s.t0=null;s.t1=null},"click");
 function addText(){if(!vw){status("Escolha uma foto ou um vídeo antes de adicionar texto.","error");return}
-  const off=((stickers.length%5)-2)*.04,t={id:nextId++,kind:"text",text:"Seu texto",font:"poppins",color:"#ffffff",size:.07,bold:true,italic:false,align:"center",outline:true,outlineColor:"#000000",shadow:false,bg:false,bgColor:"#000000",x:.5+off,y:.5+off,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};
+  const off=((stickers.length%5)-2)*.04,t={id:nextId++,kind:"text",text:"Seu texto",font:"poppins",color:"#ffffff",size:.07,bold:true,italic:false,align:"center",fx:"none",outline:true,outlineColor:"#000000",shadow:false,bg:false,bgColor:"#000000",x:.5+off,y:.5+off,rot:0,op:1,t0:null,t1:null,anIn:"none",anOut:"none",ad:.4};
   stickers.push(t);selId=t.id;loadFont(fdef(t.font),t.bold,t.italic).then(()=>refresh(t));renderStickers();$("txText").focus();$("txText").select();status("Texto adicionado. Edite abaixo; arraste, redimensione ou gire na imagem.","success")}
-function syncTx(){const t=selItem(),on=!!t&&t.kind==="text";$("tx").classList.toggle("hidden",!on);if(!on)return;$("txText").value=t.text;$("txFont").value=t.font;$("txB").classList.toggle("on",t.bold);$("txI").classList.toggle("on",t.italic);document.querySelectorAll("[data-al]").forEach(b=>b.classList.toggle("on",b.dataset.al===t.align));$("txSize").value=Math.round(t.size*100);$("txSizeVal").textContent=Math.round(t.size*100)+"%";$("txOut").checked=t.outline;$("txOutC").value=t.outlineColor;$("txSh").checked=t.shadow;$("txBg").checked=t.bg;$("txBgC").value=t.bgColor;$("txCol").value=t.color;document.querySelectorAll("#txColors .ft-dot").forEach(b=>b.classList.toggle("active",b.dataset.c===t.color))}
+function syncTx(){const t=selItem(),on=!!t&&t.kind==="text";$("tx").classList.toggle("hidden",!on);if(!on)return;$("txSec").classList.remove("collapsed");document.querySelectorAll("#txFx .tx-btn").forEach(b=>b.classList.toggle("on",b.dataset.fx===(t.fx||"none")));$("txText").value=t.text;$("txFont").value=t.font;$("txB").classList.toggle("on",t.bold);$("txI").classList.toggle("on",t.italic);document.querySelectorAll("[data-al]").forEach(b=>b.classList.toggle("on",b.dataset.al===t.align));$("txSize").value=Math.round(t.size*100);$("txSizeVal").textContent=Math.round(t.size*100)+"%";$("txOut").checked=t.outline;$("txOutC").value=t.outlineColor;$("txSh").checked=t.shadow;$("txBg").checked=t.bg;$("txBgC").value=t.bgColor;$("txCol").value=t.color;document.querySelectorAll("#txColors .ft-dot").forEach(b=>b.classList.toggle("active",b.dataset.c===t.color))}
 function refresh(s){if(s.el)place(s,s.el);redraw()}
 function onTx(id,fn,ev){$(id).addEventListener(ev||"input",()=>{const t=selItem();if(!t||t.kind!=="text")return;fn(t);refresh(t)})}
 const reload=t=>loadFont(fdef(t.font),t.bold,t.italic).then(()=>refresh(t));
 for(const f of FONTS){const o=document.createElement("option");o.value=f.id;o.textContent=f.name;$("txFont").append(o)}
 for(const c of ["#ffffff","#000000","#ffd23f","#ff6fae","#3b82f6","#e63946","#2fbf71","#8b5cf6"]){const b=document.createElement("button");b.type="button";b.className="ft-dot";b.dataset.c=c;b.style.background=c;b.setAttribute("aria-label","Cor "+c);b.onclick=()=>{const t=selItem();if(!t||t.kind!=="text")return;t.color=c;syncTx();refresh(t)};$("txColors").prepend(b)}
+for(const [id,nm] of TFX){const b=document.createElement("button");b.type="button";b.className="tx-btn";b.dataset.fx=id;b.textContent=nm;b.onclick=()=>{const t=selItem();if(!t||t.kind!=="text")return;t.fx=id;syncTx();refresh(t);if(id!=="none"&&mtype==="video"&&video.paused&&(id==="type"||id==="glitter"))status("Dê play para ver o efeito animado.","info")};$("txFx").append(b)}
 onTx("txText",t=>{t.text=$("txText").value});
 onTx("txFont",t=>{t.font=$("txFont").value;reload(t)},"change");
 onTx("txB",t=>{t.bold=!t.bold;$("txB").classList.toggle("on",t.bold);reload(t)},"click");
@@ -337,6 +396,35 @@ onTx("txBg",t=>{t.bg=$("txBg").checked},"change");onTx("txBgC",t=>{t.bgColor=$("
 $("txDel").onclick=()=>{const t=selItem();if(!t)return;stickers=stickers.filter(x=>x!==t);selId=null;renderStickers()};
 $("addText").onclick=addText;
 initCats();
+// ---- Autosave (IndexedDB, só no seu aparelho) ----
+const IDBN="stickers-autosave";
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbPut(k,v){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("p","readwrite");t.objectStore("p").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const r=d.transaction("p").objectStore("p").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbClear(){const d=await idb();return new Promise(res=>{const t=d.transaction("p","readwrite");t.objectStore("p").clear();t.oncomplete=()=>res();t.onerror=()=>res()})}
+let saveT=0,mediaSaved=false,restoring=false;
+async function saveMedia(f){mediaSaved=false;try{await idbPut("media",{blob:f,name:f.name||"midia",type:f.type});mediaSaved=true}catch{mediaSaved=false}scheduleSave()}
+function snapshot(){return{v:1,mtype,name:file&&file.name,noMedia:!mediaSaved,fx:S.fx.id,fxK:S.fxK,ov:S.ov?S.ov.id:null,ovK:S.ovK,ftOn:S.ftOn,ftColor:S.ftColor,ftH:S.ftH,ftK:S.ftK,frame:S.frame?S.frame.id:null,trimA,trimB,items:JSON.parse(JSON.stringify(stickers,(k,v)=>k==="el"||k==="img"||k==="frames"?undefined:v))}}
+function scheduleSave(){if(restoring||!file)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{idbPut("state",snapshot()).catch(()=>{})}catch{}},700)}
+async function applyState(st){
+  const fx=FX.find(x=>x.id===st.fx);if(fx)S.fx=fx;S.fxK=st.fxK??1;S.ov=OV.find(x=>x.id===st.ov&&x.draw)||null;S.ovK=st.ovK??1;S.ftOn=!!st.ftOn;S.ftColor=st.ftColor||"#000000";S.ftH=st.ftH??.35;S.ftK=st.ftK??1;S.frame=FRAMES.find(x=>x.id===st.frame&&x.draw)||null;
+  if(mtype==="video"&&st.mtype==="video"&&dur){trimA=Math.max(0,Math.min(st.trimA||0,dur-.5));trimB=Math.min(dur,Math.max(st.trimB||dur,trimA+.5))}
+  $("ftH").value=Math.round(S.ftH*100);$("ftHVal").textContent=Math.round(S.ftH*100)+"%";$("ftK").value=Math.round(S.ftK*100);$("ftKVal").textContent=Math.round(S.ftK*100)+"%";ftUi();
+  $("fxRange").value=Math.round(S.fxK*100);$("fxVal").textContent=Math.round(S.fxK*100)+"%";$("ovRange").value=Math.round(S.ovK*100);$("ovVal").textContent=Math.round(S.ovK*100)+"%";
+  buildChips();$("fxName").textContent=S.fx.name;$("fxInt").classList.toggle("hidden",S.fx.id==="orig");$("ovName").textContent=S.ov?S.ov.name:"Nenhum";$("ovInt").classList.toggle("hidden",!S.ov);$("frName").textContent=S.frame?S.frame.name:"Nenhuma";
+  const out=[];
+  for(const it of st.items||[]){if(it.kind==="text"){out.push(it);loadFont(fdef(it.font),it.bold,it.italic).then(()=>redraw())}else if(it.url&&it.animated){const a=await loadAnim(it.url);if(a){it.img={naturalWidth:a.w,naturalHeight:a.h};it.frames=a;out.push(it)}}else if(it.url){await new Promise(r=>{const im=new Image();im.onload=()=>{it.img=im;out.push(it);r()};im.onerror=()=>r();im.src=it.url})}}
+  stickers=out;nextId=Math.max(0,...out.map(x=>x.id||0))+1;selId=null;renderStickers();renderTimeline();ui();redraw()}
+async function restoreProject(){
+  try{const [m,st]=await Promise.all([idbGet("media"),idbGet("state")]);if(!st||!m||!m.blob)return;
+    restoring=true;const f=m.blob instanceof File?m.blob:new File([m.blob],m.name||"midia",{type:m.type||m.blob.type});
+    setMedia(f);mediaSaved=true;
+    let n=0;while(!(chipsBuilt&&vw>0&&file===f)&&n++<150)await new Promise(r=>setTimeout(r,100));
+    if(file===f){await applyState(st);status("Projeto anterior restaurado. Tudo continua de onde você parou.","success")}
+  }catch(e){}finally{restoring=false;scheduleSave()}}
+$("reset").onclick=async()=>{if(!confirm("Apagar o projeto salvo e começar do zero?"))return;await idbClear();location.reload()};
+restoreProject();
+
 })();
 </script>
 </body></html>
